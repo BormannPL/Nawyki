@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#17181A">
+<title>Nawyki</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#17181A;
+    --surface:#202225;
+    --surface-2:#2A2D30;
+    --border:#34373B;
+    --border-soft:#2A2D30;
+    --text:#ECEAE2;
+    --text-muted:#9A9C9F;
+    --text-faint:#66686B;
+    --accent:#C7A551;
+    --accent-soft:rgba(199,165,81,0.16);
+    --good:#6FA37A;
+    --good-soft:rgba(111,163,122,0.16);
+    --danger:#C9776A;
+    --danger-soft:rgba(201,119,106,0.16);
+    --radius-s:6px;
+    --radius-m:10px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);}
+  body{min-height:100vh;padding-bottom:96px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  .wrap{max-width:480px;margin:0 auto;padding:0 14px;position:relative;}
+
+  .heroTop{padding-top:18px;}
+  .titlerow{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:8px;}
+  .titleleft{display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  .apptitle{font-family:var(--font-display); font-weight:600; font-size:19px; color:var(--text);}
+  .addInlineBtn{width:26px; height:26px; border-radius:50%; background:var(--accent); color:#1A1508; border:none; font-size:17px; display:flex; align-items:center; justify-content:center; cursor:pointer; line-height:1; padding:0;}
+  .addInlineBtn:active{transform:scale(0.92);}
+  .scoreblock{text-align:center; flex-shrink:0;}
+  .score{font-family:var(--font-display); font-weight:600; font-size:30px; color:var(--accent); line-height:1; font-variant-numeric:tabular-nums;}
+  .scorelabel{font-size:10px; color:var(--text-faint); margin-top:2px;}
+  .scorebar{height:3px; background:var(--surface-2); border-radius:2px; margin:10px 0 14px; overflow:hidden;}
+  .scorebar-fill{height:100%; background:var(--accent); border-radius:2px; transition:width 0.4s ease;}
+
+  .iconsrow{display:flex; align-items:center; gap:5px; flex-shrink:0;}
+  .iconbtn{
+    width:28px; height:28px; border-radius:50%;
+    background:var(--surface-2); border:1px solid var(--border);
+    color:var(--text-muted); font-size:13px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0;
+  }
+  .iconbtn:active{background:var(--surface);}
+  .iconbtn.savebtn{font-size:14px;}
+  .toast{
+    position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(10px);
+    background:var(--surface-2); border:1px solid var(--good); color:var(--good);
+    font-size:13px; font-weight:600; padding:10px 18px; border-radius:var(--radius-m);
+    z-index:60; opacity:0; pointer-events:none; transition:opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  /* Sticky bar: week nav + toolbar + day labels */
+  .stickybar{position:sticky; top:0; z-index:20; background:var(--bg); padding-top:4px;}
+  .weeknav{display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:10px;}
+  .weeknav button{background:none; border:none; color:var(--text-muted); font-size:16px; padding:4px 8px; cursor:pointer; line-height:1; border-radius:var(--radius-s);}
+  .weeknav button:active{background:var(--surface-2); color:var(--text);}
+  .weekrange{font-family:var(--font-mono); font-size:12px; letter-spacing:0.02em; color:var(--text-muted); min-width:140px; text-align:center; cursor:pointer;}
+
+  .toolbar{display:flex; gap:6px; margin-bottom:8px;}
+  .toolbar input[type="text"]{
+    flex:1; background:var(--surface); border:1px solid var(--border-soft); color:var(--text);
+    font-size:12px; padding:7px 10px; border-radius:var(--radius-s); font-family:var(--font-body); outline:none; min-width:0;
+  }
+  .toolbar input[type="text"]:focus{border-color:var(--accent);}
+  .filterchips{display:flex; gap:4px; flex-shrink:0;}
+  .filterchips button{
+    background:var(--surface); border:1px solid var(--border-soft); color:var(--text-muted);
+    font-size:11px; padding:7px 9px; border-radius:var(--radius-s); cursor:pointer; font-family:var(--font-body); white-space:nowrap;
+  }
+  .filterchips button.active{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
+
+  .daylabels{display:grid; grid-template-columns:1fr repeat(7, 25px); gap:3px; padding:2px 2px 6px; align-items:end;}
+  .weightrow{display:grid; grid-template-columns:1fr repeat(7, 25px); gap:3px; align-items:center; padding:5px 2px 9px; border-bottom:1px solid var(--border-soft);}
+  .weightrow-label{font-size:10.5px; color:var(--text-muted); font-weight:500;}
+  .weightcell{width:25px; height:22px; border-radius:var(--radius-s); background:var(--surface); border:1px solid var(--border-soft); display:flex; align-items:center; justify-content:center;}
+  .weightcell input{width:100%; height:100%; background:transparent; border:none; outline:none; text-align:center; color:var(--text); font-family:var(--font-mono); font-size:8.5px; font-weight:600; padding:0;}
+  .weightcell input::-webkit-outer-spin-button, .weightcell input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .weightcell input:focus{color:var(--accent);}
+  .daylabels span{text-align:center; font-size:9px; color:var(--text-faint); font-weight:500;}
+
+  .habitlist{border-top:1px solid var(--border-soft);}
+  .habitrow{padding:5px 2px; border-bottom:1px solid var(--border-soft);}
+  .habitname-wrap{display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden;}
+  .ordernum{font-family:var(--font-mono); font-size:11px; color:var(--text-faint); flex-shrink:0;}
+  .habitname{font-size:12.5px; font-weight:500; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer;}
+  .weightdots{display:flex; gap:2px; flex-shrink:0;}
+  .weightdots span{width:4px; height:4px; border-radius:50%; background:var(--border);}
+  .weightdots span.on{background:var(--accent);}
+  .fraction{font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); flex-shrink:0; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .fraction.done{color:var(--good);}
+
+  .daygrid{display:grid; grid-template-columns:1fr repeat(7, 25px); gap:3px; align-items:center;}
+  .cell{
+    width:25px; height:25px; border-radius:var(--radius-s);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:10.5px; font-weight:500;
+    background:var(--surface); border:1px solid var(--border-soft);
+    color:var(--text-muted); cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    transition:background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .cell.bin.on{background:var(--good-soft); border-color:var(--good); color:var(--good);}
+  .cell.bin.on::after{content:'✓';}
+  .cell.bin.fail{background:var(--danger-soft); border-color:var(--danger); color:var(--danger);}
+  .cell.bin.fail::after{content:'✕';}
+  .cell.time{border-style:dashed; border-color:rgba(199,165,81,0.5); font-weight:700;}
+  .cell.time.time-filled{border-style:solid; border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+  .cell:active{transform:scale(0.9);}
+  .cell input{width:100%; height:100%; background:transparent; border:none; outline:none; text-align:center; color:var(--text); font-family:var(--font-mono); font-size:10.5px;}
+  .cell input::-webkit-outer-spin-button, .cell input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+  .cell.time input{font-weight:700;}
+  .cell.time-filled{border-color:var(--accent); background:var(--accent-soft); color:var(--accent);}
+
+  .empty{text-align:center; padding:64px 24px 40px; color:var(--text-muted);}
+  .empty .big{font-family:var(--font-display); font-size:18px; color:var(--text); margin-bottom:8px;}
+  .empty p{font-size:13px; line-height:1.5; margin:0 0 20px;}
+  .empty button{background:var(--accent); color:#1A1508; border:none; font-weight:600; font-size:13px; padding:11px 20px; border-radius:var(--radius-m); cursor:pointer;}
+  .backupnote{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--accent-soft); border:1px solid var(--accent); border-radius:var(--radius-s); padding:7px 10px; margin-bottom:10px; font-size:11.5px; color:var(--text);}
+  .backupnote button{background:var(--accent); color:#1A1508; border:none; border-radius:var(--radius-s); font-size:11px; font-weight:600; padding:6px 10px; cursor:pointer; flex-shrink:0;}
+  .empty .linkbtn{background:none; color:var(--text-muted); border:none; font-weight:500; font-size:12px; text-decoration:underline; padding:4px; cursor:pointer;}
+  .noresults{text-align:center; padding:30px 20px; color:var(--text-faint); font-size:12.5px;}
+
+  .statschart{width:100%; margin:6px 0 4px;}
+  .statscaption{font-size:11px; color:var(--text-faint); text-align:center; margin-bottom:10px;}
+  .statsselect{width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-size:14px; padding:10px 11px; border-radius:var(--radius-s); font-family:var(--font-body); outline:none; margin-bottom:14px;}
+
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:40; opacity:0; pointer-events:none; transition:opacity 0.2s ease;}
+  .overlay.show{opacity:1; pointer-events:auto;}
+  .sheet{position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--surface); border-radius:16px 16px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); max-width:480px; margin:0 auto; transform:translateY(100%); transition:transform 0.25s ease; max-height:88vh; overflow-y:auto;}
+  .sheet.show{transform:translateY(0);}
+  .sheet h2{font-family:var(--font-display); font-weight:600; font-size:18px; margin:0 0 16px;}
+  .sheet p.desc{font-size:12.5px; color:var(--text-muted); line-height:1.5; margin:0 0 18px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-size:11px; color:var(--text-muted); margin-bottom:5px; font-weight:500;}
+  .field input[type="text"], .field input[type="number"]{width:100%; background:var(--surface-2); border:1px solid var(--border); color:var(--text); font-size:14px; padding:10px 11px; border-radius:var(--radius-s); font-family:var(--font-body); outline:none;}
+  .field input:focus{border-color:var(--accent);}
+  .segmented{display:flex; gap:6px;}
+  .segmented button{flex:1; padding:9px 6px; border-radius:var(--radius-s); border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted); font-size:12px; font-weight:500; cursor:pointer; font-family:var(--font-body);}
+  .segmented button.active{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
+  .weightpicker{display:flex; gap:8px;}
+  .weightpicker button{flex:1; height:36px; border-radius:var(--radius-s); border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted); font-size:13px; font-weight:600; cursor:pointer; font-family:var(--font-mono);}
+  .weightpicker button.active{background:var(--accent); border-color:var(--accent); color:#1A1508;}
+  .sheet-actions{display:flex; gap:10px; margin-top:20px;}
+  .btn{flex:1; padding:12px; border-radius:var(--radius-m); border:none; font-size:14px; font-weight:600; cursor:pointer; font-family:var(--font-body);}
+  .btn-primary{background:var(--accent); color:#1A1508;}
+  .btn-secondary{background:var(--surface-2); color:var(--text-muted); border:1px solid var(--border);}
+  .btn-danger{background:transparent; color:var(--danger); border:1px solid var(--danger); flex:0 0 auto; padding:12px 15px;}
+  .btn-block{width:100%; margin-bottom:10px;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="heroTop">
+    <div class="titlerow">
+      <div class="titleleft">
+        <div class="apptitle">Nawyki</div>
+        <button id="addHabitBtn" class="addInlineBtn" aria-label="Dodaj nawyk">+</button>
+      </div>
+      <div class="scoreblock">
+        <div class="score" id="overallScore">0%</div>
+        <div class="scorelabel">wynik tygodnia</div>
+      </div>
+      <div class="iconsrow">
+        <button class="iconbtn savebtn" id="manualSaveBtn" aria-label="Zapisz dane">💾</button>
+        <button class="iconbtn chartbtn" id="chartBtn" aria-label="Statystyki">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="4" y2="14"/><line x1="12" y1="20" x2="12" y2="9"/><line x1="20" y1="20" x2="20" y2="4"/></svg>
+        </button>
+        <button class="iconbtn" id="backupBtn" aria-label="Kopia zapasowa danych">⇅</button>
+      </div>
+    </div>
+    <div class="scorebar"><div class="scorebar-fill" id="scoreBarFill" style="width:0%"></div></div>
+    <div class="backupnote hidden" id="backupNote">
+      <span id="backupNoteText"></span>
+      <button type="button" id="backupNoteBtn">Zapisz kopię</button>
+    </div>
+  </div>
+
+  <div class="stickybar">
+    <div class="weeknav">
+      <button id="prevWeek" aria-label="Poprzedni tydzień">‹</button>
+      <div class="weekrange" id="weekRange">—</div>
+      <button id="nextWeek" aria-label="Następny tydzień">›</button>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Szukaj nawyku…">
+      <div class="filterchips">
+        <button type="button" class="chip active" data-filter="ALL">Wszystkie</button>
+        <button type="button" class="chip" data-filter="D">Dzienne</button>
+        <button type="button" class="chip" data-filter="T">Tygodniowe</button>
+      </div>
+    </div>
+    <div class="daylabels" id="dayLabels"></div>
+    <div class="weightrow" id="weightRow"></div>
+  </div>
+
+  <div id="habitList" class="habitlist"></div>
+  <div id="noResults" class="noresults hidden">Brak nawyków do pokazania w tym tygodniu.</div>
+  <div id="emptyState" class="empty hidden">
+    <div class="big">Zacznij od pierwszego nawyku</div>
+    <p>Dodaj nawyk, ustaw jego wagę i śledź go dzień po dniu.</p>
+    <button id="emptyAddBtn">Dodaj nawyk</button>
+    <div style="margin-top:14px;"><button id="emptyImportBtn" class="linkbtn">Mam kopię zapasową — importuj z pliku</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="sheet" id="sheet">
+  <h2 id="sheetTitle">Nowy nawyk</h2>
+  <div class="field">
+    <label>Nazwa</label>
+    <input type="text" id="fName" placeholder="np. Pompki rano">
+  </div>
+  <div class="field">
+    <label>Numer kolejności</label>
+    <input type="number" id="fOrder" min="1" placeholder="np. 1">
+  </div>
+  <div class="field">
+    <label>Częstotliwość</label>
+    <div class="segmented">
+      <button type="button" data-val="D" class="segStatus">Dzienny</button>
+      <button type="button" data-val="T" class="segStatus">Tygodniowy</button>
+    </div>
+  </div>
+  <div class="field">
+    <label>Sposób pomiaru</label>
+    <div class="segmented">
+      <button type="button" data-val="B" class="segMeasure">Binarnie</button>
+      <button type="button" data-val="C" class="segMeasure">Czasowo (min)</button>
+    </div>
+  </div>
+  <div class="field" id="directionField">
+    <label>Kierunek celu</label>
+    <div class="segmented">
+      <button type="button" data-val="min" class="segDirection">Minimum (co najmniej)</button>
+      <button type="button" data-val="max" class="segDirection">Limit (nie więcej niż)</button>
+    </div>
+  </div>
+  <div class="field hidden" id="targetField">
+    <label id="targetLabel">Cel (minuty)</label>
+    <input type="number" id="fTarget" min="1" placeholder="np. 90">
+  </div>
+  <div class="field">
+    <label>Waga (ważność nawyku)</label>
+    <div class="weightpicker" id="weightPicker">
+      <button type="button" data-val="1">1</button>
+      <button type="button" data-val="2">2</button>
+      <button type="button" data-val="3">3</button>
+      <button type="button" data-val="4">4</button>
+      <button type="button" data-val="5">5</button>
+    </div>
+  </div>
+  <div class="sheet-actions">
+    <button class="btn btn-danger hidden" id="deleteBtn">Usuń</button>
+    <button class="btn btn-secondary" id="cancelBtn">Anuluj</button>
+    <button class="btn btn-primary" id="saveBtn">Zapisz</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheetBackup">
+  <h2>Kopia zapasowa danych</h2>
+  <p class="desc">Dane appki trzymane są tylko w tej przeglądarce. Eksportuj je od czasu do czasu do pliku, żeby nic nie stracić przy czyszczeniu danych przeglądarki albo zmianie telefonu.</p>
+  <button class="btn btn-primary btn-block" id="exportBtn">Eksportuj do pliku</button>
+  <button class="btn btn-secondary btn-block" id="importBtn">Importuj z pliku</button>
+  <input type="file" id="importFile" accept="application/json" class="hidden">
+  <button class="btn btn-secondary" id="closeBackupBtn" style="width:100%;">Zamknij</button>
+</div>
+
+<div class="sheet" id="sheetStats">
+  <h2>Statystyki</h2>
+  <div class="field">
+    <div class="segmented">
+      <button type="button" data-val="overall" class="statsModeBtn active">Ogólny wynik</button>
+      <button type="button" data-val="habit" class="statsModeBtn">Konkretny nawyk</button>
+    </div>
+  </div>
+  <select class="statsselect hidden" id="statsHabitSelect"></select>
+  <div class="statschart" id="statsChartContainer"></div>
+  <div class="statscaption" id="statsCaption"></div>
+  <button class="btn btn-secondary" id="closeStatsBtn" style="width:100%;">Zamknij</button>
+</div>
+
+<div class="toast" id="toast">Zapisano ✓</div>
+
+<script>
+(function(){
+  const DAY_LABELS = ['Pn','Wt','Śr','Cz','Pt','Sb','N'];
+  const MONTHS = ['STY','LUT','MAR','KWI','MAJ','CZE','LIP','SIE','WRZ','PAŹ','LIS','GRU'];
+  const STORAGE_KEY = 'nawykiAppData_v3';
+
+  let state = loadState();
+  let viewingMonday = getMonday(new Date());
+  let editingHabitId = null;
+  let searchQuery = '';
+  let filterType = 'ALL';
+  let openSheetEl = null;
+
+  function loadState(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw) return JSON.parse(raw);
+    }catch(e){ console.error('Błąd odczytu danych', e); }
+    return { habits: [], weeks: {} };
+  }
+  function saveState(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ console.error('Błąd zapisu danych', e); }
+    idbPut(state);
+  }
+
+  // --- Druga, niezależna kopia w IndexedDB (ratunek, gdy localStorage zostanie wyczyszczony) ---
+  function idbOpen(){
+    return new Promise((resolve, reject)=>{
+      if(!window.indexedDB){ reject(new Error('brak IndexedDB')); return; }
+      const req = indexedDB.open('nawykiDB', 1);
+      req.onupgradeneeded = ()=> req.result.createObjectStore('kv');
+      req.onsuccess = ()=> resolve(req.result);
+      req.onerror = ()=> reject(req.error);
+    });
+  }
+  function idbPut(data){
+    idbOpen().then(db=>{
+      const tx = db.transaction('kv','readwrite');
+      tx.objectStore('kv').put(JSON.stringify(data), 'state');
+    }).catch(()=>{});
+  }
+  function idbGet(){
+    return idbOpen().then(db=> new Promise((resolve)=>{
+      const req = db.transaction('kv','readonly').objectStore('kv').get('state');
+      req.onsuccess = ()=> resolve(req.result || null);
+      req.onerror = ()=> resolve(null);
+    })).catch(()=> null);
+  }
+
+  // --- Kopie zapasowe do pliku (folder Pobrane) ---
+  const BACKUP_META_KEY = 'nawykiLastBackupDay';
+  function todayStr(){
+    const t = new Date();
+    return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  }
+  function showToast(msg){
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(()=> toast.classList.remove('show'), 2200);
+  }
+  function downloadBackup(){
+    try{
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `nawyki-backup-${todayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(()=> URL.revokeObjectURL(url), 4000);
+      try{ localStorage.setItem(BACKUP_META_KEY, todayStr()); }catch(e){}
+      updateBackupNote();
+      return true;
+    }catch(e){
+      console.error('Błąd kopii zapasowej', e);
+      return false;
+    }
+  }
+  function daysSinceLastBackup(){
+    let last = null;
+    try{ last = localStorage.getItem(BACKUP_META_KEY); }catch(e){}
+    if(!last) return Infinity;
+    const a = new Date(last+'T00:00:00'), b = new Date(todayStr()+'T00:00:00');
+    return Math.round((b-a)/86400000);
+  }
+  function updateBackupNote(){
+    const note = document.getElementById('backupNote');
+    if(!note) return;
+    const days = daysSinceLastBackup();
+    if(state.habits.length > 0 && days >= 3){
+      document.getElementById('backupNoteText').textContent =
+        days === Infinity ? 'Nie masz jeszcze kopii zapasowej danych.' : `Ostatnia kopia danych: ${days} dni temu.`;
+      note.classList.remove('hidden');
+    } else {
+      note.classList.add('hidden');
+    }
+  }
+  // Automatyczna kopia: raz dziennie, przy pierwszym dotknięciu ekranu danego dnia
+  // (przeglądarka pozwala na pobranie pliku tylko w reakcji na dotyk użytkownika)
+  document.addEventListener('click', ()=>{
+    if(state.habits.length === 0) return;
+    let last = null;
+    try{ last = localStorage.getItem(BACKUP_META_KEY); }catch(e){}
+    if(last !== todayStr()){
+      if(downloadBackup()) showToast('Kopia zapisana w Pobranych ✓');
+    }
+  }, true);
+
+  // Prośba o trwałą pamięć (przeglądarka nie będzie jej czyścić sama)
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+
+  function getMonday(d){
+    const date = new Date(d);
+    const day = date.getDay();
+    const diff = (day === 0 ? -6 : 1 - day);
+    date.setDate(date.getDate() + diff);
+    date.setHours(0,0,0,0);
+    return date;
+  }
+  function toKey(d){
+    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), day=String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+  function fmtRange(monday){
+    const sunday = new Date(monday); sunday.setDate(sunday.getDate()+6);
+    return `${monday.getDate()} ${MONTHS[monday.getMonth()]} – ${sunday.getDate()} ${MONTHS[sunday.getMonth()]}`;
+  }
+
+  function getWeekData(key){ if(!state.weeks[key]) state.weeks[key] = {}; return state.weeks[key]; }
+  // Bezpieczny odczyt do WYŚWIETLANIA - nigdy nie tworzy/zapisuje domyślnych wpisów w stanie
+  function readEntryArray(weekKey, habitId){
+    const wd = state.weeks[weekKey];
+    if(wd && wd[habitId]) return wd[habitId];
+    return [null,null,null,null,null,null,null];
+  }
+  // Użyj tylko wtedy, gdy faktycznie zapisujesz nową wartość (klik / wpisanie liczby)
+  function getEntryArray(weekKey, habitId){
+    const wd = getWeekData(weekKey);
+    if(!wd[habitId]) wd[habitId] = [null,null,null,null,null,null,null];
+    return wd[habitId];
+  }
+
+  function isActiveInWeek(h, weekKey){
+    if(h.startWeek && weekKey < h.startWeek) return false;
+    if(h.endWeek && weekKey >= h.endWeek) return false;
+    return true;
+  }
+
+  // Waga może się zmieniać w czasie - zwraca wagę obowiązującą w danym tygodniu
+  function getWeightForWeek(habit, weekKey){
+    const hist = (habit.weightHistory && habit.weightHistory.length)
+      ? habit.weightHistory
+      : [{fromWeek: habit.startWeek || '0000-01-01', weight: habit.weight ?? 3}];
+    let applicable = hist[0].weight;
+    for(const h of hist){
+      if(h.fromWeek <= weekKey) applicable = h.weight; else break;
+    }
+    return applicable;
+  }
+
+  // Zapisuje nową wagę "od tego tygodnia w przód" - nie zmienia przeszłości
+  function setWeightFromWeek(habit, weekKey, newWeight){
+    if(!habit.weightHistory || !habit.weightHistory.length){
+      habit.weightHistory = [{fromWeek: habit.startWeek || '0000-01-01', weight: habit.weight ?? 3}];
+    }
+    habit.weightHistory = habit.weightHistory.filter(h=> h.fromWeek < weekKey);
+    habit.weightHistory.push({fromWeek: weekKey, weight: newWeight});
+    habit.weightHistory.sort((a,b)=> a.fromWeek < b.fromWeek ? -1 : (a.fromWeek > b.fromWeek ? 1 : 0));
+    habit.weight = newWeight;
+  }
+
+  function calcHabit(habit, values, weightOverride){
+    const direction = habit.direction || 'min';
+    let O, P, pct;
+    if(habit.measureType === 'B'){
+      const doneCount = values.filter(v=>v===1).length; // '2' = jawnie niewykonane, nie liczy się jako sukces
+      if(direction==='max'){
+        // Limit tygodniowy dla binarnych nawyków - "Dzienny" vs "Tygodniowy" nie ma tu znaczenia,
+        // liczy się wyłącznie suma zaznaczeń w całym tygodniu względem limitu
+        const limit = habit.targetMinutes || 0;
+        O=doneCount; P=limit; pct = doneCount<=limit ? 1 : 0;
+      } else if(habit.statusType==='D'){
+        O=doneCount; P=7; pct = P>0 ? Math.min(O/P,1) : 0;
+      } else {
+        O=Math.min(doneCount,1); P=1; pct = Math.min(O/P,1); // T + B + minimum
+      }
+    } else {
+      const sum = values.reduce((a,b)=>a+(Number(b)||0),0);
+      if(habit.statusType==='D' && direction==='max'){
+        const limit = habit.targetMinutes || 0;
+        const compliantDays = values.filter(v => (Number(v)||0) <= limit).length;
+        O=compliantDays; P=7; pct = O/P;
+      } else if(habit.statusType==='D'){
+        O=sum; P=(habit.targetMinutes||0)*7; pct = P>0 ? Math.min(O/P,1) : 0;
+      } else if(direction==='max'){
+        const limit = habit.targetMinutes || 0;
+        O=sum; P=limit; pct = sum<=limit ? 1 : 0;
+      } else {
+        O=sum; P=(habit.targetMinutes||0); pct = P>0 ? Math.min(O/P,1) : 0; // T + C
+      }
+    }
+    const w = (weightOverride !== undefined) ? weightOverride : habit.weight;
+    return {O,P,pct,Q:pct*w*100,R:w*100};
+  }
+
+  // Waga ciała (kg) - osobne dane od nawyków, nie wpływają na wynik %
+  function readWeightArray(weekKey){
+    return (state.bodyWeight && state.bodyWeight[weekKey]) || [null,null,null,null,null,null,null];
+  }
+  function setWeightValue(weekKey, dayIdx, value){
+    if(!state.bodyWeight) state.bodyWeight = {};
+    if(!state.bodyWeight[weekKey]) state.bodyWeight[weekKey] = [null,null,null,null,null,null,null];
+    state.bodyWeight[weekKey][dayIdx] = value;
+    saveState();
+  }
+  function renderWeightRow(weekKey){
+    const row = document.getElementById('weightRow');
+    row.innerHTML = '';
+    const label = document.createElement('div');
+    label.className = 'weightrow-label';
+    label.textContent = 'Waga (kg)';
+    row.appendChild(label);
+    const values = readWeightArray(weekKey);
+    values.forEach((val, idx)=>{
+      const cell = document.createElement('div');
+      cell.className = 'weightcell';
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.step = '0.1';
+      input.inputMode = 'decimal';
+      input.placeholder = '–';
+      input.value = (val===null || val===undefined) ? '' : String(val);
+      input.addEventListener('blur', ()=>{
+        const raw = input.value.trim().replace(',', '.');
+        const num = raw==='' ? null : parseFloat(raw);
+        setWeightValue(weekKey, idx, (num===null || isNaN(num)) ? null : num);
+      });
+      input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') input.blur(); });
+      cell.appendChild(input);
+      row.appendChild(cell);
+    });
+  }
+
+  function render(){
+    document.getElementById('weekRange').textContent = fmtRange(viewingMonday);
+    const weekKey = toKey(viewingMonday);
+
+    const dl = document.getElementById('dayLabels');
+    dl.innerHTML = '<span></span>' + DAY_LABELS.map(d=>`<span>${d}</span>`).join('');
+    renderWeightRow(weekKey);
+
+    const list = document.getElementById('habitList');
+    const empty = document.getElementById('emptyState');
+    const noResults = document.getElementById('noResults');
+    list.innerHTML = '';
+
+    if(state.habits.length === 0){
+      empty.classList.remove('hidden');
+      noResults.classList.add('hidden');
+      document.getElementById('overallScore').textContent = '0%';
+      document.getElementById('scoreBarFill').style.width = '0%';
+      return;
+    }
+    empty.classList.add('hidden');
+
+    // overall score always computed from ALL habits, regardless of filter/search
+    let sumQ = 0, sumR = 0;
+    state.habits.filter(h=>isActiveInWeek(h, weekKey)).forEach(habit=>{
+      const {Q,R} = calcHabit(habit, readEntryArray(weekKey, habit.id), getWeightForWeek(habit, weekKey));
+      sumQ += Q; sumR += R;
+    });
+    const overall = sumR > 0 ? Math.round((sumQ/sumR)*100) : 0;
+    document.getElementById('overallScore').textContent = overall + '%';
+    document.getElementById('scoreBarFill').style.width = Math.min(overall,100) + '%';
+
+    // filtered + sorted list for display
+    let visible = state.habits.filter(h=>{
+      if(!isActiveInWeek(h, weekKey)) return false;
+      if(filterType !== 'ALL' && h.statusType !== filterType) return false;
+      if(searchQuery && !h.name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+      return true;
+    });
+    visible = visible.slice().sort((a,b)=> (a.order ?? 999999) - (b.order ?? 999999));
+
+    if(visible.length === 0){
+      noResults.classList.remove('hidden');
+      return;
+    }
+    noResults.classList.add('hidden');
+
+    visible.forEach(habit=>{
+      const values = readEntryArray(weekKey, habit.id);
+      const {O,P,pct} = calcHabit(habit, values);
+
+      const row = document.createElement('div');
+      row.className = 'habitrow';
+
+      const nameWrap = document.createElement('div');
+      nameWrap.className = 'habitname-wrap';
+      const orderEl = document.createElement('span');
+      orderEl.className = 'ordernum';
+      orderEl.textContent = (habit.order ?? '') + '.';
+      const nameEl = document.createElement('div');
+      nameEl.className = 'habitname';
+      nameEl.textContent = habit.name;
+      nameEl.addEventListener('click', ()=> openHabitSheet(habit));
+      const dots = document.createElement('div');
+      dots.className = 'weightdots';
+      const weightNow = getWeightForWeek(habit, weekKey);
+      for(let i=1;i<=5;i++){
+        const s = document.createElement('span');
+        if(i<=weightNow) s.classList.add('on');
+        dots.appendChild(s);
+      }
+      nameWrap.appendChild(orderEl);
+      nameWrap.appendChild(nameEl);
+      nameWrap.appendChild(dots);
+
+      const grid = document.createElement('div');
+      grid.className = 'daygrid';
+      grid.appendChild(nameWrap);
+
+      values.forEach((val, idx)=>{
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        if(habit.measureType === 'B'){
+          cell.classList.add('bin');
+          if(val === 1) cell.classList.add('on');
+          if(val === 2) cell.classList.add('fail');
+          let pressTimer = null;
+          let longPressFired = false;
+          cell.addEventListener('pointerdown', ()=>{
+            longPressFired = false;
+            pressTimer = setTimeout(()=>{
+              longPressFired = true;
+              const arr = getEntryArray(weekKey, habit.id);
+              arr[idx] = (arr[idx] === 2) ? 0 : 2;
+              saveState();
+              if(navigator.vibrate) navigator.vibrate(15);
+              render();
+            }, 480);
+          });
+          cell.addEventListener('pointerup', ()=> clearTimeout(pressTimer));
+          cell.addEventListener('pointerleave', ()=> clearTimeout(pressTimer));
+          cell.addEventListener('contextmenu', (e)=> e.preventDefault());
+          cell.addEventListener('click', ()=>{
+            if(longPressFired){ longPressFired = false; return; }
+            const arr = getEntryArray(weekKey, habit.id);
+            arr[idx] = arr[idx] === 1 ? 0 : 1;
+            saveState();
+            render();
+          });
+        } else {
+          cell.classList.add('time');
+          if(Number(val) > 0) cell.classList.add('time-filled');
+          cell.textContent = (val === null || val === undefined) ? '' : String(val);
+          cell.addEventListener('click', ()=>{
+            cell.textContent = '';
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.min = '0';
+            input.value = (val === null || val === undefined) ? '' : String(val);
+            cell.appendChild(input);
+            input.focus();
+            input.select();
+            const commit = ()=>{
+              const arr = getEntryArray(weekKey, habit.id);
+              const raw = input.value.trim();
+              if(raw === ''){
+                arr[idx] = null;
+              } else {
+                const num = parseInt(raw,10);
+                arr[idx] = isNaN(num) ? null : num;
+              }
+              saveState();
+              render();
+            };
+            input.addEventListener('blur', commit);
+            input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ input.blur(); } });
+          });
+        }
+        grid.appendChild(cell);
+      });
+
+      row.appendChild(grid);
+      list.appendChild(row);
+    });
+  }
+
+  document.getElementById('prevWeek').addEventListener('click', ()=>{
+    viewingMonday.setDate(viewingMonday.getDate()-7);
+    viewingMonday = getMonday(viewingMonday);
+    render();
+  });
+  document.getElementById('nextWeek').addEventListener('click', ()=>{
+    viewingMonday.setDate(viewingMonday.getDate()+7);
+    viewingMonday = getMonday(viewingMonday);
+    render();
+  });
+  document.getElementById('weekRange').addEventListener('click', ()=>{
+    viewingMonday = getMonday(new Date());
+    render();
+  });
+
+  document.getElementById('searchInput').addEventListener('input', (e)=>{
+    searchQuery = e.target.value;
+    render();
+  });
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      filterType = chip.dataset.filter;
+      document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c===chip));
+      render();
+    });
+  });
+
+  const overlay = document.getElementById('overlay');
+  const sheet = document.getElementById('sheet');
+  const sheetBackup = document.getElementById('sheetBackup');
+  const sheetStats = document.getElementById('sheetStats');
+  let curStatus='D', curMeasure='B', curWeight=3, curDirection='min';
+
+  function updateSegUI(){
+    document.querySelectorAll('.segStatus').forEach(b=> b.classList.toggle('active', b.dataset.val===curStatus));
+    document.querySelectorAll('.segMeasure').forEach(b=> b.classList.toggle('active', b.dataset.val===curMeasure));
+    document.querySelectorAll('#weightPicker button').forEach(b=> b.classList.toggle('active', Number(b.dataset.val)===curWeight));
+
+    // Kierunek celu dostępny zawsze - dla binarnych z limitem "Dzienny/Tygodniowy" i tak nie ma znaczenia
+    document.querySelectorAll('.segDirection').forEach(b=> b.classList.toggle('active', b.dataset.val===curDirection));
+
+    const targetField = document.getElementById('targetField');
+    const targetLabel = document.getElementById('targetLabel');
+    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && curDirection==='max');
+    if(needsTarget){
+      targetField.classList.remove('hidden');
+      if(curMeasure === 'C'){
+        if(curDirection === 'max'){
+          targetLabel.textContent = curStatus==='D' ? 'Limit dziennie (nie więcej niż)' : 'Limit tygodniowo, suma (nie więcej niż)';
+        } else {
+          targetLabel.textContent = curStatus==='D' ? 'Cel dziennie (minuty)' : 'Cel tygodniowo (minuty, suma)';
+        }
+      } else {
+        targetLabel.textContent = 'Limit - ile razy maksymalnie w tygodniu';
+      }
+    } else {
+      targetField.classList.add('hidden');
+    }
+  }
+  document.querySelectorAll('.segStatus').forEach(b=> b.addEventListener('click', ()=>{ curStatus=b.dataset.val; updateSegUI(); }));
+  document.querySelectorAll('.segMeasure').forEach(b=> b.addEventListener('click', ()=>{ curMeasure=b.dataset.val; updateSegUI(); }));
+  document.querySelectorAll('.segDirection').forEach(b=> b.addEventListener('click', ()=>{ curDirection=b.dataset.val; updateSegUI(); }));
+  document.querySelectorAll('#weightPicker button').forEach(b=> b.addEventListener('click', ()=>{ curWeight=Number(b.dataset.val); updateSegUI(); }));
+
+  // Wstawia nawyk na pozycję desiredOrder i przenumerowuje resztę listy (bez dziur i duplikatów)
+  function reorderHabitsInsert(habitId, desiredOrder){
+    const target = state.habits.find(h=>h.id===habitId);
+    if(!target) return;
+    const others = state.habits.filter(h=>h.id!==habitId).sort((a,b)=>(a.order ?? 999999)-(b.order ?? 999999));
+    let idx = isFinite(desiredOrder) ? Math.max(0, Math.min(desiredOrder-1, others.length)) : others.length;
+    others.splice(idx, 0, target);
+    others.forEach((h,i)=>{ h.order = i+1; });
+  }
+
+  function openHabitSheet(habit){
+    editingHabitId = habit ? habit.id : null;
+    document.getElementById('sheetTitle').textContent = habit ? 'Edytuj nawyk' : 'Nowy nawyk';
+    document.getElementById('fName').value = habit ? habit.name : '';
+    document.getElementById('fOrder').value = habit ? (habit.order ?? '') : (state.habits.length + 1);
+    curStatus = habit ? habit.statusType : 'D';
+    curMeasure = habit ? habit.measureType : 'B';
+    curDirection = habit ? (habit.direction || 'min') : 'min';
+    curWeight = habit ? getWeightForWeek(habit, toKey(viewingMonday)) : 3;
+    document.getElementById('fTarget').value = habit && habit.targetMinutes ? habit.targetMinutes : '';
+    document.getElementById('deleteBtn').classList.toggle('hidden', !habit);
+    updateSegUI();
+    openSheetEl = sheet;
+    overlay.classList.add('show');
+    sheet.classList.add('show');
+  }
+  function closeAllSheets(){
+    overlay.classList.remove('show');
+    sheet.classList.remove('show');
+    sheetBackup.classList.remove('show');
+    sheetStats.classList.remove('show');
+    editingHabitId = null;
+    openSheetEl = null;
+  }
+
+  document.getElementById('addHabitBtn').addEventListener('click', ()=> openHabitSheet(null));
+  document.getElementById('emptyAddBtn').addEventListener('click', ()=> openHabitSheet(null));
+  document.getElementById('cancelBtn').addEventListener('click', closeAllSheets);
+  overlay.addEventListener('click', closeAllSheets);
+
+  document.getElementById('saveBtn').addEventListener('click', ()=>{
+    const name = document.getElementById('fName').value.trim();
+    if(!name){ alert('Podaj nazwę nawyku'); return; }
+    const orderInputRaw = parseInt(document.getElementById('fOrder').value, 10);
+    const desiredOrder = isNaN(orderInputRaw) ? Infinity : orderInputRaw;
+    const finalDirection = curDirection;
+    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && finalDirection==='max');
+    let targetMinutes = null;
+    if(needsTarget){
+      targetMinutes = parseInt(document.getElementById('fTarget').value, 10);
+      if(!targetMinutes || targetMinutes <= 0){ alert('Podaj cel/limit (liczba większa od 0)'); return; }
+    }
+    const weekKey = toKey(viewingMonday);
+    if(editingHabitId){
+      const h = state.habits.find(h=>h.id===editingHabitId);
+      h.name=name; h.statusType=curStatus; h.measureType=curMeasure; h.targetMinutes=targetMinutes; h.direction=finalDirection;
+      // Waga zapisywana tylko gdy faktycznie ją zmieniłeś - i tylko od tego tygodnia w przód
+      if(getWeightForWeek(h, weekKey) !== curWeight){
+        setWeightFromWeek(h, weekKey, curWeight);
+      }
+      reorderHabitsInsert(h.id, desiredOrder);
+    } else {
+      const newHabit = {
+        id:'h_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+        name, statusType:curStatus, measureType:curMeasure, targetMinutes, direction:finalDirection,
+        weight:curWeight, weightHistory:[{fromWeek:weekKey, weight:curWeight}],
+        startWeek: weekKey, endWeek: null, order: 0
+      };
+      state.habits.push(newHabit);
+      reorderHabitsInsert(newHabit.id, desiredOrder);
+    }
+    saveState(); closeAllSheets(); render();
+  });
+
+  document.getElementById('deleteBtn').addEventListener('click', ()=>{
+    if(!editingHabitId) return;
+    if(confirm('Usunąć ten nawyk? Zniknie z tego i kolejnych tygodni, ale zostanie zachowany w historii wcześniejszych tygodni.')){
+      const h = state.habits.find(h=>h.id===editingHabitId);
+      if(h) h.endWeek = toKey(viewingMonday);
+      saveState(); closeAllSheets(); render();
+    }
+  });
+
+  // Backup sheet
+  document.getElementById('backupBtn').addEventListener('click', ()=>{
+    openSheetEl = sheetBackup;
+    overlay.classList.add('show');
+    sheetBackup.classList.add('show');
+  });
+  document.getElementById('closeBackupBtn').addEventListener('click', closeAllSheets);
+
+  document.getElementById('exportBtn').addEventListener('click', ()=>{
+    if(downloadBackup()) showToast('Kopia zapisana w Pobranych ✓');
+  });
+
+  const importFile = document.getElementById('importFile');
+  document.getElementById('importBtn').addEventListener('click', ()=> importFile.click());
+  importFile.addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      try{
+        const parsed = JSON.parse(ev.target.result);
+        if(!parsed || !Array.isArray(parsed.habits) || typeof parsed.weeks !== 'object'){
+          alert('Ten plik nie wygląda na poprawną kopię zapasową danych Nawyków.');
+          return;
+        }
+        if(confirm('Zaimportować dane z pliku? To nadpisze obecne dane w aplikacji.')){
+          state = parsed;
+          saveState();
+          closeAllSheets();
+          render();
+        }
+      }catch(err){
+        alert('Nie udało się odczytać pliku. Upewnij się, że to poprawny plik JSON eksportowany z tej aplikacji.');
+      }
+      importFile.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // Stats sheet
+  let statsMode = 'overall';
+  let statsHabitId = null;
+
+  function getWeeksList(n){
+    const todayMonday = getMonday(new Date());
+    const arr = [];
+    for(let i=n-1;i>=0;i--){
+      const d = new Date(todayMonday);
+      d.setDate(d.getDate() - i*7);
+      arr.push({weekKey: toKey(d), monday: d});
+    }
+    return arr;
+  }
+  function shortLabel(d){
+    return `${d.getDate()}/${d.getMonth()+1}`;
+  }
+  function overallPctForWeek(weekKey){
+    let sumQ=0, sumR=0;
+    state.habits.filter(h=>isActiveInWeek(h, weekKey)).forEach(h=>{
+      const arr = (state.weeks[weekKey] && state.weeks[weekKey][h.id]) || [0,0,0,0,0,0,0];
+      const {Q,R} = calcHabit(h, arr, getWeightForWeek(h, weekKey));
+      sumQ += Q; sumR += R;
+    });
+    return sumR > 0 ? (sumQ/sumR*100) : null;
+  }
+  function habitPctForWeek(habit, weekKey){
+    if(!isActiveInWeek(habit, weekKey)) return null;
+    const arr = (state.weeks[weekKey] && state.weeks[weekKey][habit.id]) || [0,0,0,0,0,0,0];
+    const {pct} = calcHabit(habit, arr);
+    return pct*100;
+  }
+  function buildBarChartSVG(points){
+    const W = 320, H = 140, padTop = 8, padBottom = 20, padLeft = 4, padRight = 4;
+    const n = points.length;
+    const chartW = W - padLeft - padRight;
+    const chartH = H - padTop - padBottom;
+    const slot = chartW / n;
+    const barW = Math.max(4, Math.min(16, slot*0.55));
+    let bars = '';
+    points.forEach((p, idx)=>{
+      const cx = padLeft + slot*idx + slot/2;
+      if(p.value !== null){
+        const h = Math.max(2, (p.value/100)*chartH);
+        const y = padTop + (chartH - h);
+        const color = p.value >= 100 ? '#6FA37A' : '#C7A551';
+        bars += `<rect x="${(cx-barW/2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="2.5" fill="${color}"></rect>`;
+      } else {
+        bars += `<rect x="${(cx-barW/2).toFixed(1)}" y="${(padTop+chartH-2).toFixed(1)}" width="${barW.toFixed(1)}" height="2" rx="1" fill="#34373B"></rect>`;
+      }
+      if(idx % Math.ceil(n/6) === 0 || idx === n-1){
+        bars += `<text x="${cx.toFixed(1)}" y="${(H-6).toFixed(1)}" text-anchor="middle" font-size="7.5" fill="#66686B" font-family="IBM Plex Mono, monospace">${p.label}</text>`;
+      }
+    });
+    const refLine = `<line x1="${padLeft}" y1="${padTop}" x2="${W-padRight}" y2="${padTop}" stroke="#34373B" stroke-dasharray="2,3" stroke-width="1"></line>`;
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${refLine}${bars}</svg>`;
+  }
+
+  function populateStatsHabitSelect(){
+    const sel = document.getElementById('statsHabitSelect');
+    const sorted = state.habits.slice().sort((a,b)=> (a.order ?? 999999) - (b.order ?? 999999));
+    sel.innerHTML = sorted.map(h=>`<option value="${h.id}">${h.name}</option>`).join('');
+    if(!statsHabitId || !sorted.find(h=>h.id===statsHabitId)){
+      statsHabitId = sorted.length ? sorted[0].id : null;
+    }
+    sel.value = statsHabitId || '';
+  }
+
+  function renderStats(){
+    const weeks = getWeeksList(12);
+    const container = document.getElementById('statsChartContainer');
+    const caption = document.getElementById('statsCaption');
+    if(statsMode === 'overall'){
+      const points = weeks.map(w=> ({label: shortLabel(w.monday), value: overallPctForWeek(w.weekKey)}));
+      container.innerHTML = buildBarChartSVG(points);
+      caption.textContent = 'Ogólny wynik tygodnia — ostatnie 12 tygodni';
+    } else {
+      if(!statsHabitId){
+        container.innerHTML = '';
+        caption.textContent = 'Brak nawyków do pokazania.';
+        return;
+      }
+      const habit = state.habits.find(h=>h.id===statsHabitId);
+      const points = weeks.map(w=> ({label: shortLabel(w.monday), value: habit ? habitPctForWeek(habit, w.weekKey) : null}));
+      container.innerHTML = buildBarChartSVG(points);
+      caption.textContent = habit ? `${habit.name} — ostatnie 12 tygodni` : '';
+    }
+  }
+
+  document.querySelectorAll('.statsModeBtn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      statsMode = b.dataset.val;
+      document.querySelectorAll('.statsModeBtn').forEach(x=> x.classList.toggle('active', x===b));
+      document.getElementById('statsHabitSelect').classList.toggle('hidden', statsMode !== 'habit');
+      renderStats();
+    });
+  });
+  document.getElementById('statsHabitSelect').addEventListener('change', (e)=>{
+    statsHabitId = e.target.value;
+    renderStats();
+  });
+  document.getElementById('chartBtn').addEventListener('click', ()=>{
+    populateStatsHabitSelect();
+    renderStats();
+    openSheetEl = sheetStats;
+    overlay.classList.add('show');
+    sheetStats.classList.add('show');
+  });
+  document.getElementById('closeStatsBtn').addEventListener('click', closeAllSheets);
+
+  document.getElementById('manualSaveBtn').addEventListener('click', ()=>{
+    saveState();
+    if(downloadBackup()) showToast('Zapisano i pobrano kopię ✓');
+  });
+  document.getElementById('backupNoteBtn').addEventListener('click', ()=>{
+    if(downloadBackup()) showToast('Kopia zapisana w Pobranych ✓');
+  });
+  document.getElementById('emptyImportBtn').addEventListener('click', ()=> importFile.click());
+
+  // Service worker: działanie offline i aktualizacje w miejscu (tylko pod stałym adresem http/https)
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+    window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
+  }
+
+  render();
+  updateBackupNote();
+
+  // Jeśli localStorage jest pusty, a w IndexedDB został zapis - przywróć go automatycznie
+  if(state.habits.length === 0){
+    idbGet().then(raw=>{
+      if(!raw) return;
+      try{
+        const parsed = JSON.parse(raw);
+        if(parsed && Array.isArray(parsed.habits) && parsed.habits.length > 0 && state.habits.length === 0){
+          state = parsed;
+          try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+          render();
+          updateBackupNote();
+          showToast('Przywrócono dane z zapasowej pamięci ✓');
+        }
+      }catch(e){}
+    });
+  }
+})();
+</script>
+</body>
+</html>
