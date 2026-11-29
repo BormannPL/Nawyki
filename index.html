@@ -39,7 +39,7 @@
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font-body);}
-  body{min-height:100vh;padding-bottom:96px;}
+  body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom));}
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
   }
@@ -171,12 +171,115 @@
   .btn-secondary{background:var(--surface-2); color:var(--text-muted); border:1px solid var(--border);}
   .btn-danger{background:transparent; color:var(--danger); border:1px solid var(--danger); flex:0 0 auto; padding:12px 15px;}
   .btn-block{width:100%; margin-bottom:10px;}
+  /* ===== Dolny pasek zakładek ===== */
+  .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:35; background:var(--bg); border-top:1px solid var(--border-soft); padding-bottom:env(safe-area-inset-bottom);}
+  .tabbar-inner{max-width:480px; margin:0 auto; display:flex;}
+  .tabbtn{flex:1; background:none; border:none; color:var(--text-faint); padding:8px 4px 7px; display:flex; flex-direction:column; align-items:center; gap:3px; font-family:var(--font-body); font-size:10.5px; font-weight:500; cursor:pointer;}
+  .tabbtn svg{width:20px; height:20px;}
+  .tabbtn.active{color:var(--accent);}
+
+
+  /* ===== Zakładka Waga ===== */
+  .wgcard{background:var(--surface-2); border-radius:var(--radius-m); padding:12px; margin-bottom:12px;}
+  .wglbl{font-size:11px; color:var(--text-muted);}
+  .wgentry{display:flex; gap:8px; margin-top:6px;}
+  .wgstep{flex:1; display:flex; align-items:center; justify-content:space-between; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-s); padding:0 4px;}
+  .wgstep button{width:40px; height:44px; background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer;}
+  .wgstep input{width:84px; background:none; border:none; color:var(--text); font-family:var(--font-mono); font-size:22px; text-align:center;}
+  .wgunit{font-size:12px; color:var(--text-muted);}
+  .wgbtn{background:var(--accent); color:#1A1508; border:none; border-radius:var(--radius-s); padding:0 18px; font-weight:700; font-size:14px; cursor:pointer; font-family:var(--font-body);}
+  .wgnote{font-size:11px; color:var(--text-muted); margin-top:6px; line-height:1.45;}
+  .wgtiles{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .wgtile{background:var(--surface-2); border-radius:var(--radius-s); padding:10px 12px;}
+  .wgtile .v{font-size:19px; font-weight:600; color:var(--accent); margin:2px 0;} .wgtile .s{font-size:11px; color:var(--text-muted);}
+  .wgseg{display:flex; background:var(--bg); border-radius:6px; padding:2px; margin-bottom:8px;}
+  .wgseg button{flex:1; border:none; background:none; color:var(--text-muted); padding:6px 0; border-radius:5px; cursor:pointer; font-size:12px; font-family:var(--font-body);}
+  .wgseg button.on{background:var(--accent); color:#1A1508; font-weight:600;}
+  .wglegend{display:flex; gap:12px; flex-wrap:wrap; font-size:10.5px; color:var(--text-muted); margin-top:2px;}
+  .wglegend i{display:inline-block; width:10px; height:2px; vertical-align:middle; margin-right:4px;}
+  .wgstatus{font-size:13px; margin-top:8px; line-height:1.5;}
+  .wgplan h3{margin:0 0 8px; font-size:13px; font-weight:500;}
+  .wgrow{display:flex; gap:8px; margin-bottom:8px;}
+  .wgfield{flex:1; display:flex; flex-direction:column; gap:4px; font-size:11px; color:var(--text-muted);}
+  .wgfield input{background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-s); color:var(--text); padding:10px; font-family:var(--font-mono); font-size:15px; width:100%; color-scheme:dark;}
+  .wgbtn2{background:none; border:1px solid var(--accent); color:var(--accent); border-radius:var(--radius-s); padding:10px; width:100%; font-size:13px; cursor:pointer; font-family:var(--font-body);}
+  .wgmonth{font-size:11px; letter-spacing:.06em; color:var(--text-muted); text-transform:uppercase; margin:14px 2px 6px;}
+  .wgitem{display:flex; justify-content:space-between; padding:9px 2px; border-bottom:.5px solid var(--border); font-family:var(--font-mono); font-size:13px;}
+  .wgitem.first{border-top:.5px solid var(--border);}
+  .wgmore{background:none; border:none; color:var(--accent); font-size:12px; padding:10px 2px; cursor:pointer; font-family:var(--font-body);}
+
+  /* ===== Zakładka Interwał ===== */
+  .ivhead{display:flex; align-items:center; justify-content:space-between; padding-top:18px; margin-bottom:14px;}
+  .ivtitle{font-family:var(--font-display); font-weight:600; font-size:19px; color:var(--text);}
+  .ivsum{font-family:var(--font-mono); font-size:12px; color:var(--text-muted); display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px;}
+  .ivsum b{color:var(--accent); font-weight:600;}
+  .ivsection{font-size:11px; color:var(--text-muted); font-weight:500; margin:20px 0 8px;}
+  .ivgrid{display:grid; grid-template-columns:38px 1fr 1fr 32px; gap:8px; align-items:center;}
+  .ivhdr{font-size:10px; color:var(--text-faint); padding:0 0 4px; text-align:center;}
+  .ivrow{padding:3px 0;}
+  .ivnum{font-family:var(--font-mono); font-size:12px; color:var(--text-muted); text-align:center; width:100%; min-width:0; padding:8px 0; background:var(--surface-2); border:1px solid var(--border-soft); border-radius:var(--radius-s);}
+  .ivaddrow{display:flex; gap:8px; align-items:center; margin-top:8px;}
+  .ivaddrow .ivadd{margin-top:0; flex:1;}
+  .ivaddlbl{font-size:11.5px; color:var(--text-muted); white-space:nowrap;}
+  .ivaddnum{width:46px; text-align:center; padding:9px 0; background:var(--surface-2); border:1px solid var(--accent); color:var(--text); border-radius:var(--radius-s); font-family:var(--font-mono); font-size:13px;}
+  .ivinput{width:100%; background:var(--surface); border:1px solid var(--border-soft); color:var(--text); font-family:var(--font-mono); font-size:15px; padding:8px 6px; border-radius:var(--radius-s); text-align:center; outline:none;}
+  .ivinput:focus{border-color:var(--accent);}
+  .ivdel{background:none; border:none; color:var(--text-faint); font-size:20px; line-height:1; cursor:pointer; padding:4px;}
+  .ivadd{background:none; border:1px dashed var(--border); color:var(--accent); width:100%; padding:9px; border-radius:var(--radius-s); font-size:12.5px; font-weight:500; cursor:pointer; margin-top:8px; font-family:var(--font-body);}
+  .ivpanel{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .ivhint{font-size:11px; color:var(--text-faint); margin-top:-4px; line-height:1.45;}
+  .ivseg{display:flex; background:var(--surface-2); border-radius:var(--radius-s); padding:3px; margin-bottom:12px;}
+  .ivsegbtn{flex:1; border:none; background:none; color:var(--text-muted); padding:8px 0; font-size:13px; border-radius:6px; cursor:pointer; font-family:var(--font-body);}
+  .ivsegbtn.active{background:var(--accent); color:#1A1508; font-weight:600;}
+  .ivtiles{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
+  .ivtile{background:var(--surface-2); border-radius:var(--radius-s); padding:10px 12px;}
+  .ivtile .l{font-size:11px; color:var(--text-muted);} .ivtile .v{font-size:19px; font-weight:600; color:var(--accent); margin:2px 0;} .ivtile .s{font-size:11px; color:var(--text-muted);}
+  .ivchart{background:var(--surface-2); border-radius:var(--radius-s); padding:10px 12px 8px; margin-bottom:12px;}
+  .ivchart .cap{display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-bottom:6px;}
+  .ivmonth{margin:14px 2px 6px;}
+  .ivmonth .mn{font-size:11px; letter-spacing:.06em; color:var(--text-muted); text-transform:uppercase;}
+  .ivmonth .ms{font-family:var(--font-mono); font-size:12px; color:var(--text); margin-top:3px;}
+  .ivmonth .md{font-size:11px; color:var(--text-muted); margin-top:2px;}
+  .ivtop{display:flex; gap:10px; align-items:flex-end; margin-bottom:8px;}
+  .ivinc{display:flex; flex-direction:column; gap:4px; width:42%; font-size:11px; color:var(--text-muted);}
+  .ivinc input{width:100%; background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-s); color:var(--text); padding:11px 12px; font-size:15px; font-family:var(--font-mono);}
+  .ivhint{margin-top:0; margin-bottom:10px;}
+  .ivstart{flex:1; margin-top:0; background:var(--accent); color:#1A1508; border:none; border-radius:var(--radius-m); padding:14px; font-size:15px; font-weight:700; cursor:pointer; font-family:var(--font-body);}
+  .ivstart:active{transform:scale(0.98);}
+  .ivhist{border-top:1px solid var(--border-soft);}
+  .ivhrow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 2px; border-bottom:1px solid var(--border-soft);}
+  .ivhmain{font-family:var(--font-mono); font-size:12px; color:var(--text);}
+  .ivhsub{font-size:11px; color:var(--text-faint); margin-top:2px;}
+  .ivtag{font-size:10px; color:var(--danger); border:1px solid var(--danger); border-radius:4px; padding:1px 5px; margin-left:6px; font-family:var(--font-body);}
+  .ivempty{font-size:12.5px; color:var(--text-faint); padding:14px 2px;}
+
+  /* ===== Trening na żywo ===== */
+  .runner{position:fixed; inset:0; z-index:45; background:var(--bg); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 20px calc(24px + env(safe-area-inset-bottom)); text-align:center; overflow-y:auto;}
+  .rlive, .rsummary{width:100%; max-width:360px; display:flex; flex-direction:column; align-items:center;}
+  .rstage{font-size:12px; color:var(--text-muted); margin-bottom:6px;}
+  .rspeed{font-family:var(--font-display); font-weight:600; font-size:104px; line-height:1; font-variant-numeric:tabular-nums;}
+  .rspeed.rs-low{color:var(--good);} .rspeed.rs-mid{color:var(--accent);} .rspeed.rs-high{color:var(--danger);}
+  .rkmh{font-size:14px; color:var(--text-muted); margin:2px 0 20px;}
+  .rtime{font-family:var(--font-mono); font-size:56px; font-weight:500; font-variant-numeric:tabular-nums;}
+  .rnext{font-size:13px; color:var(--text-muted); margin-top:10px; min-height:18px;}
+  .rbar{width:100%; height:4px; background:var(--surface-2); border-radius:2px; margin:26px 0 10px; overflow:hidden;}
+  .rbar > div{height:100%; background:var(--accent); width:0%;}
+  .rstats{display:flex; gap:16px; font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin-bottom:26px; flex-wrap:wrap; justify-content:center;}
+  .rbtns{display:flex; gap:10px; width:100%;}
+  .rbtns .btn{flex:1;}
+  .rsum-title{font-family:var(--font-display); font-weight:600; font-size:24px; margin-bottom:18px;}
+  .rsum-rows{width:100%; margin-bottom:22px;}
+  .rsum-row{display:flex; justify-content:space-between; padding:9px 2px; border-bottom:1px solid var(--border-soft); font-size:13px; color:var(--text-muted);}
+  .rsum-row b{font-family:var(--font-mono); font-weight:500; color:var(--text);}
+  .rsum-row.main b{color:var(--accent); font-size:15px;}
+  .rcol{display:flex; flex-direction:column; gap:10px; width:100%;}
+
   .hidden{display:none !important;}
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="wrap" id="viewHabits">
   <div class="heroTop">
     <div class="titlerow">
       <div class="titleleft">
@@ -228,6 +331,116 @@
     <button id="emptyAddBtn">Dodaj nawyk</button>
     <div style="margin-top:14px;"><button id="emptyImportBtn" class="linkbtn">Mam kopię zapasową — importuj z pliku</button></div>
   </div>
+</div>
+
+<div class="wrap hidden" id="viewInterval">
+  <div class="ivhead">
+    <div class="ivtitle">Interwał</div>
+    <div class="iconsrow">
+      <button class="iconbtn savebtn" id="manualSaveBtn2" aria-label="Zapisz dane">💾</button>
+      <button class="iconbtn" id="backupBtn2" aria-label="Kopia zapasowa danych">⇅</button>
+    </div>
+  </div>
+
+  <div class="ivseg" role="tablist">
+    <button type="button" class="ivsegbtn active" data-sub="plan">Trening</button>
+    <button type="button" class="ivsegbtn" data-sub="hist">Historia</button>
+  </div>
+  <div id="ivPlan">
+  <div class="ivsum" id="ivSummary"></div>
+  <div class="ivtop">
+    <label class="ivinc"><span>Nachylenie (%)</span><input type="number" id="ivIncline" step="0.5" min="0" max="30" inputmode="decimal"></label>
+    <button class="ivstart" id="ivStart" type="button">Start</button>
+  </div>
+  <div class="ivhint" id="ivWeightHint"></div>
+  <div class="ivgrid ivhdr"><span></span><span>km/h</span><span>czas (m:ss)</span><span></span></div>
+  <div id="ivSteps"></div>
+  <div class="ivaddrow"><span class="ivaddlbl">Jako etap nr</span><input class="ivaddnum" id="ivAddPos" type="text" inputmode="numeric" value="11" aria-label="Numer nowego etapu"><button class="ivadd" id="ivAddStep" type="button">+ Dodaj etap</button></div>
+
+  </div>
+  <div id="ivHistView" class="hidden">
+    <div class="ivtiles" id="ivTiles"></div>
+    <div class="ivchart" id="ivChart"></div>
+    <div id="ivHistory"></div>
+  </div>
+</div>
+
+<div class="runner hidden" id="runner">
+  <div class="rlive" id="rLive">
+    <div class="rstage" id="rStage">Etap 1</div>
+    <div class="rspeed rs-mid" id="rSpeed">0,0</div>
+    <div class="rkmh">km/h</div>
+    <div class="rtime" id="rTime">00:00</div>
+    <div class="rnext" id="rNext"></div>
+    <div class="rbar"><div id="rBarFill"></div></div>
+    <div class="rstats">
+      <span id="rElapsed">00:00 / 00:00</span>
+      <span id="rDist">0,00 km</span>
+      <span id="rKcal">0 kcal</span>
+    </div>
+    <div class="rbtns">
+      <button class="btn btn-secondary" id="rPause" type="button">Pauza</button>
+      <button class="btn btn-danger" id="rStop" type="button">Zakończ</button>
+    </div>
+  </div>
+  <div class="rsummary hidden" id="rSummary">
+    <div class="rsum-title" id="rSumTitle">Trening ukończony</div>
+    <div class="rsum-rows" id="rSumRows"></div>
+    <div class="rcol">
+      <button class="btn btn-primary" id="rSave" type="button">Zapisz trening</button>
+      <button class="btn btn-secondary hidden" id="rBack" type="button">Wróć do treningu</button>
+      <button class="btn btn-secondary" id="rDiscard" type="button">Nie zapisuj</button>
+    </div>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Zakładki">
+  <div class="tabbar-inner">
+    <button class="tabbtn active" type="button" data-tab="habits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.2 1.2L6.8 5M3.5 12l1.2 1.2L6.8 11M3.5 18l1.2 1.2L6.8 17"/></svg>
+      Nawyki
+    </button>
+    <button class="tabbtn" type="button" data-tab="interval">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg>
+      Interwał
+    </button>
+    <button class="tabbtn" type="button" data-tab="weight">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1.5 11a1 1 0 0 1-1 1.1H4.5a1 1 0 0 1-1-1.1z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M12 15l1.8-2.6"/></svg>
+      Waga
+    </button>
+  </div>
+</nav>
+
+<div class="wrap hidden" id="viewWeight">
+  <div class="ivhead">
+    <div class="ivtitle">Waga</div>
+    <div class="iconsrow">
+      <button class="iconbtn savebtn" id="manualSaveBtn3" aria-label="Zapisz dane">💾</button>
+      <button class="iconbtn" id="backupBtn3" aria-label="Kopia zapasowa danych">⇅</button>
+    </div>
+  </div>
+  <div class="wgcard">
+    <div class="wglbl" id="wgTodayLbl"></div>
+    <div class="wgentry">
+      <div class="wgstep"><button type="button" id="wgMinus" aria-label="Mniej">−</button><span><input id="wgCur" inputmode="decimal" aria-label="Waga w kg"> <span class="wgunit">kg</span></span><button type="button" id="wgPlus" aria-label="Więcej">+</button></div>
+      <button class="wgbtn" id="wgSave" type="button">Zapisz</button>
+    </div>
+    <div class="wgnote" id="wgLastNote"></div>
+  </div>
+  <div class="wgtiles" id="wgTiles"></div>
+  <div class="wgcard">
+    <div class="wgseg" id="wgSeg"></div>
+    <div id="wgChart"></div>
+    <div class="wglegend"><span><i style="background:#C9A84F;height:2.5px"></i>trend (średnia 7 dni)</span><span><i style="background:#6B6A64;height:1px"></i>pomiary</span><span><i style="height:0;border-top:2px dashed #6FA8DC"></i>plan</span></div>
+    <div class="wgstatus" id="wgStatus"></div>
+  </div>
+  <div class="wgcard wgplan">
+    <h3>Plan wagowy</h3>
+    <div class="wgrow"><label class="wgfield">Waga docelowa (kg)<input id="wgGoalKg" inputmode="decimal"></label><label class="wgfield">Na dzień<input id="wgGoalDate" type="date"></label></div>
+    <button class="wgbtn2" id="wgSavePlan" type="button">Zapisz plan od dziś</button>
+    <div class="wgnote" id="wgPlanNote"></div>
+  </div>
+  <div id="wgList"></div>
 </div>
 
 <div class="overlay" id="overlay"></div>
@@ -402,7 +615,7 @@
     const note = document.getElementById('backupNote');
     if(!note) return;
     const days = daysSinceLastBackup();
-    if(state.habits.length > 0 && days >= 3){
+    if(hasData() && days >= 3){
       document.getElementById('backupNoteText').textContent =
         days === Infinity ? 'Nie masz jeszcze kopii zapasowej danych.' : `Ostatnia kopia danych: ${days} dni temu.`;
       note.classList.remove('hidden');
@@ -412,12 +625,14 @@
   }
   // Automatyczna kopia: raz dziennie, przy pierwszym dotknięciu ekranu danego dnia
   // (przeglądarka pozwala na pobranie pliku tylko w reakcji na dotyk użytkownika)
+  let backingUp = false;
   document.addEventListener('click', ()=>{
-    if(state.habits.length === 0) return;
+    if(backingUp || !hasData()) return;
     let last = null;
     try{ last = localStorage.getItem(BACKUP_META_KEY); }catch(e){}
     if(last !== todayStr()){
-      if(downloadBackup()) showToast('Kopia zapisana w Pobranych ✓');
+      backingUp = true;
+      try{ if(downloadBackup()) showToast('Kopia zapisana w Pobranych ✓'); } finally { backingUp = false; }
     }
   }, true);
 
@@ -879,6 +1094,8 @@
           saveState();
           closeAllSheets();
           render();
+          renderInterval();
+          updateBackupNote();
         }
       }catch(err){
         alert('Nie udało się odczytać pliku. Upewnij się, że to poprawny plik JSON eksportowany z tej aplikacji.');
@@ -1007,6 +1224,738 @@
   });
   document.getElementById('emptyImportBtn').addEventListener('click', ()=> importFile.click());
 
+  // =====================================================================
+  // ZAKŁADKI I INTERWAŁ
+  // =====================================================================
+  const TAB_KEY = 'nawykiLastTab';
+  const RUN_KEY = 'nawykiActiveRun';
+  const $ = id => document.getElementById(id);
+
+  function hasWeights(){
+    const bw = state.bodyWeight || {};
+    return Object.keys(bw).some(k=> (bw[k] || []).some(v=> v > 0));
+  }
+  function hasData(){
+    return state.habits.length > 0 || hasWeights() || !!(state.interval && Array.isArray(state.interval.sessions) && state.interval.sessions.length > 0);
+  }
+
+  function showTab(name){
+    $('viewHabits').classList.toggle('hidden', name !== 'habits');
+    $('viewInterval').classList.toggle('hidden', name !== 'interval');
+    $('viewWeight').classList.toggle('hidden', name !== 'weight');
+    document.querySelectorAll('.tabbtn').forEach(b=> b.classList.toggle('active', b.dataset.tab === name));
+    try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
+    window.scrollTo(0,0);
+    if(name === 'interval') renderInterval();
+    if(name === 'weight') WG.render();
+    if(name === 'habits') render();
+  }
+  function initTabs(){
+    document.querySelectorAll('.tabbtn').forEach(b=> b.addEventListener('click', ()=> showTab(b.dataset.tab)));
+    let t = 'habits';
+    try{ t = localStorage.getItem(TAB_KEY) || 'habits'; }catch(e){}
+    showTab(t === 'interval' || t === 'weight' ? t : 'habits');
+  }
+
+  // ---------- dane interwału ----------
+  function defaultSteps(){
+    return [[5,150],[8,210],[10,90],[8,210],[10,90],[8,210],[11,90],[8,210],[12,90],[5,150]].map(([speed,sec])=>({speed,sec}));
+  }
+  function iv(){
+    if(!state.interval) state.interval = {};
+    const d = state.interval;
+    if(!Array.isArray(d.steps) || !d.steps.length) d.steps = defaultSteps();
+    if(!Array.isArray(d.sessions)) d.sessions = [];
+    if(typeof d.incline !== 'number') d.incline = 0;
+    return d;
+  }
+
+  // ---------- formaty i liczby ----------
+  function num(v){ return parseFloat(String(v).replace(',', '.')); }
+  function fmtSpeed(v){ return Number(v).toFixed(1).replace('.', ','); }
+  function fmtKm(v){ return Number(v).toFixed(2).replace('.', ','); }
+  function fmtDur(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0'); }
+  function fmtClock(sec){ sec = Math.max(0, Math.floor(sec)); return String(Math.floor(sec/60)).padStart(2,'0') + ':' + String(sec%60).padStart(2,'0'); }
+  function parseDur(str){
+    str = String(str).trim().replace(',', '.');
+    if(!str) return NaN;
+    if(str.includes(':')){
+      const parts = str.split(':');
+      const mm = parseInt(parts[0],10) || 0, ss = parseInt(parts[1],10) || 0;
+      if(ss > 59) return NaN;
+      return mm*60 + ss;
+    }
+    const x = parseFloat(str);
+    return isNaN(x) ? NaN : Math.round(x*60); // sama liczba = minuty (np. 3,5 = 3:30)
+  }
+  function totalSec(steps){ return steps.reduce((a,s)=> a + s.sec, 0); }
+
+  // ---------- kalorie (wzór ACSM dla bieżni; marsz < 7 km/h, bieg od 7 km/h) ----------
+  function kcalPerMin(speedKmh, inclinePct, kg){
+    if(!(kg > 0)) return 0;
+    const S = speedKmh * 1000 / 60;              // m/min
+    const G = (inclinePct || 0) / 100;           // nachylenie jako ułamek
+    const vo2 = speedKmh < 7 ? (0.1*S + 1.8*S*G + 3.5) : (0.2*S + 0.9*S*G + 3.5); // ml/kg/min
+    return vo2 * kg / 1000 * 5;                  // litry tlenu na minutę × 5 kcal
+  }
+  function computeStats(steps, elapsedSec, incline, weight){
+    let left = elapsedSec, km = 0, kcal = 0;
+    for(const s of steps){
+      if(left <= 0) break;
+      const t = Math.min(s.sec, left); left -= t;
+      km += s.speed * t / 3600;
+      kcal += kcalPerMin(s.speed, incline, weight) * t / 60;
+    }
+    return {km, kcal};
+  }
+
+  // ---------- ostatnia waga z zakładki Nawyki ----------
+  function latestBodyWeight(){
+    const bw = state.bodyWeight || {};
+    const endOfToday = new Date(); endOfToday.setHours(23,59,59,999);
+    let best = null;
+    Object.keys(bw).forEach(weekKey=>{
+      const arr = bw[weekKey] || [];
+      arr.forEach((v, idx)=>{
+        if(v === null || v === undefined || !(v > 0)) return;
+        const d = new Date(weekKey + 'T00:00:00'); d.setDate(d.getDate() + idx);
+        if(d > endOfToday) return;
+        if(!best || d > best.d) best = {d, kg: v};
+      });
+    });
+    if(!best) return null;
+    return {kg: best.kg, label: best.d.getDate() + ' ' + MONTHS[best.d.getMonth()].toLowerCase()};
+  }
+
+  // ---------- widok: plan, podsumowanie, historia ----------
+  function getWeight(){
+    const lw = latestBodyWeight();
+    if(lw) return {kg: lw.kg, note: 'Waga ' + String(lw.kg).replace('.', ',') + ' kg (wpis z ' + lw.label + ')'};
+    return {kg: 100, note: 'Brak wpisu wagi – kalorie liczone dla domyślnych 100 kg'};
+  }
+  function updateIvSummary(){
+    const d = iv();
+    const t = totalSec(d.steps);
+    const km = d.steps.reduce((a,s)=> a + s.speed * s.sec / 3600, 0);
+    const w = getWeight().kg, inc = num($('ivIncline').value);
+    const st = computeStats(d.steps, t, isNaN(inc) ? 0 : inc, w);
+    const kcalTxt = '≈ <b>' + Math.round(st.kcal) + ' kcal</b>';
+    $('ivSummary').innerHTML = '<span>Razem <b>' + fmtDur(t) + '</b></span><span><b>' + fmtKm(km) + ' km</b></span><span>' + kcalTxt + '</span>';
+  }
+
+  function renderIvSteps(){
+    const d = iv();
+    const box = $('ivSteps');
+    box.innerHTML = '';
+    d.steps.forEach((s, i)=>{
+      const row = document.createElement('div');
+      row.className = 'ivgrid ivrow';
+
+      const n = document.createElement('input'); n.className = 'ivnum'; n.type = 'text'; n.inputMode = 'numeric'; n.value = String(i+1);
+      n.setAttribute('aria-label', 'Numer etapu – zmień, aby przenieść');
+      n.addEventListener('focus', ()=> n.select());
+      n.addEventListener('change', ()=>{
+        let to = parseInt(n.value, 10);
+        if(isNaN(to)){ n.value = String(i+1); return; }
+        to = Math.max(1, Math.min(d.steps.length, to));
+        if(to !== i+1){ const [m] = d.steps.splice(i, 1); d.steps.splice(to-1, 0, m); saveState(); renderIvSteps(); updateIvSummary(); }
+        else n.value = String(i+1);
+      });
+
+      const sp = document.createElement('input');
+      sp.className = 'ivinput'; sp.type = 'text'; sp.inputMode = 'decimal'; sp.value = fmtSpeed(s.speed);
+      sp.setAttribute('aria-label', 'Prędkość etapu ' + (i+1) + ' w km/h');
+      sp.addEventListener('focus', ()=> sp.select());
+      sp.addEventListener('change', ()=>{
+        const v = num(sp.value);
+        if(isNaN(v) || v < 0.5 || v > 25){ sp.value = fmtSpeed(s.speed); showToast('Prędkość: od 0,5 do 25 km/h'); return; }
+        s.speed = Math.round(v*10)/10; sp.value = fmtSpeed(s.speed);
+        saveState(); updateIvSummary();
+      });
+
+      const tm = document.createElement('input');
+      tm.className = 'ivinput'; tm.type = 'text'; tm.inputMode = 'text'; tm.value = fmtDur(s.sec);
+      tm.setAttribute('aria-label', 'Czas etapu ' + (i+1));
+      tm.addEventListener('focus', ()=> tm.select());
+      tm.addEventListener('change', ()=>{
+        const v = parseDur(tm.value);
+        if(isNaN(v) || v < 5 || v > 7200){ tm.value = fmtDur(s.sec); showToast('Czas wpisz jako m:ss, np. 3:30'); return; }
+        s.sec = v; tm.value = fmtDur(s.sec);
+        saveState(); updateIvSummary();
+      });
+
+      const del = document.createElement('button');
+      del.className = 'ivdel'; del.type = 'button'; del.textContent = '×'; del.setAttribute('aria-label', 'Usuń etap ' + (i+1));
+      del.addEventListener('click', ()=>{
+        if(d.steps.length <= 1){ showToast('Plan musi mieć co najmniej jeden etap'); return; }
+        d.steps.splice(i, 1); saveState(); renderIvSteps(); updateIvSummary();
+      });
+
+      row.appendChild(n); row.appendChild(sp); row.appendChild(tm); row.appendChild(del);
+      box.appendChild(row);
+    });
+    $('ivAddPos').value = String(d.steps.length + 1);
+  }
+
+  function dateLabel(ts){
+    const d = new Date(ts);
+    return ['nd','pn','wt','śr','cz','pt','sb'][d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()].toLowerCase();
+  }
+  const MONTH_FULL = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+  const MONTH_SHORT = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+  let ivOpenId = null;
+
+  function fmtInt(n){ return Math.round(n).toLocaleString('pl-PL'); }
+  function fmtHms(sec){ sec = Math.round(sec); const h = Math.floor(sec/3600), m = Math.floor(sec%3600/60), s = sec%60; return h > 0 ? h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0') : m + ':' + String(s).padStart(2,'0'); }
+  function sumSessions(list){ return list.reduce((a,x)=>({n:a.n+1, km:a.km+x.km, kcal:a.kcal+x.kcal, sec:a.sec+x.doneSec}), {n:0, km:0, kcal:0, sec:0}); }
+  function plTreningi(n){ return n === 1 ? '1 trening' : ((n%10>=2 && n%10<=4 && !(n%100>=12 && n%100<=14)) ? n + ' treningi' : n + ' treningów'); }
+
+  function showIvSub(name){
+    $('ivPlan').classList.toggle('hidden', name !== 'plan');
+    $('ivHistView').classList.toggle('hidden', name !== 'hist');
+    document.querySelectorAll('.ivsegbtn').forEach(b=> b.classList.toggle('active', b.dataset.sub === name));
+    if(name === 'hist') renderIvHistory();
+    window.scrollTo(0,0);
+  }
+
+  function renderIvTiles(sessions){
+    const now = new Date(); now.setHours(0,0,0,0);
+    const monday = new Date(now); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    const d28 = new Date(now); d28.setDate(now.getDate() - 27);
+    const w = sumSessions(sessions.filter(x=> x.ts >= monday.getTime()));
+    const m = sumSessions(sessions.filter(x=> x.ts >= d28.getTime()));
+    const tile = (l, t)=> '<div class="ivtile"><div class="l">' + l + '</div><div class="v">' + (t.n ? plTreningi(t.n) : 'brak') + '</div><div class="s">' + (t.n ? fmtKm(t.km) + ' km · ' + fmtInt(t.kcal) + ' kcal' : '—') + '</div></div>';
+    $('ivTiles').innerHTML = tile('Ten tydzień', w) + tile('Ostatnie 4 tygodnie', m);
+  }
+
+  function renderIvChart(sessions){
+    const box = $('ivChart');
+    const last = sessions.slice().sort((a,b)=> a.ts - b.ts).slice(-9);
+    if(!last.length){ box.innerHTML = ''; box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    const max = Math.max(...last.map(x=> x.kcal), 1);
+    const slot = 330 / 9, bw = Math.min(26, slot - 8);
+    const lbl = x=> { const d = new Date(x.ts); return d.getDate() + '.' + String(d.getMonth()+1).padStart(2,'0'); };
+    let bars = '';
+    last.forEach((x, i)=>{
+      const h = Math.max(3, Math.round(x.kcal / max * 62));
+      const cx = i * slot + slot / 2;
+      bars += '<rect x="' + (cx - bw/2).toFixed(1) + '" y="' + (70 - h) + '" width="' + bw.toFixed(1) + '" height="' + h + '" rx="3" fill="' + (x.completed ? 'var(--accent)' : '#6B6A64') + '"/>';
+    });
+    bars += '<text x="' + (slot/2).toFixed(1) + '" y="85" font-size="9" fill="var(--text-muted)" text-anchor="middle">' + lbl(last[0]) + '</text>';
+    if(last.length > 1) bars += '<text x="' + (330 - slot/2).toFixed(1) + '" y="85" font-size="9" fill="var(--text-muted)" text-anchor="middle">' + lbl(last[last.length-1]) + '</text>';
+    box.innerHTML = '<div class="cap"><span>Kalorie na trening</span><span>ostatnie ' + last.length + '</span></div><svg viewBox="0 0 330 90" width="100%" role="img" aria-label="Słupki kalorii ostatnich treningów"><line x1="0" y1="70" x2="330" y2="70" stroke="var(--border)" stroke-width="0.5"/>' + bars + '</svg>' + (last.some(x=> !x.completed) ? '<div class="cap" style="margin:2px 0 0;"><span>Szary słupek = przerwany trening</span></div>' : '');
+  }
+
+  function renderIvHistory(){
+    const list = $('ivHistory');
+    const d = iv();
+    list.innerHTML = '';
+    renderIvTiles(d.sessions);
+    renderIvChart(d.sessions);
+    if(!d.sessions.length){
+      list.innerHTML = '<div class="ivempty">Tu pojawią się Twoje zapisane treningi.</div>';
+      return;
+    }
+    const sorted = d.sessions.slice().sort((a,b)=> b.ts - a.ts);
+    const groups = [];
+    sorted.forEach(sess=>{
+      const dt = new Date(sess.ts), key = dt.getFullYear() * 12 + dt.getMonth();
+      let g = groups[groups.length - 1];
+      if(!g || g.key !== key){ g = {key, y: dt.getFullYear(), m: dt.getMonth(), items: []}; groups.push(g); }
+      g.items.push(sess);
+    });
+    groups.forEach((g, gi)=>{
+      const t = sumSessions(g.items);
+      const head = document.createElement('div'); head.className = 'ivmonth';
+      const prev = groups[gi+1] && groups[gi+1].key === g.key - 1 ? groups[gi+1] : null;
+      let delta = '';
+      if(prev){
+        const pt = sumSessions(prev.items), dn = t.n - pt.n, dk = t.km - pt.km;
+        delta = (dn > 0 ? '+' : (dn < 0 ? '−' : '±')) + Math.abs(dn) + ' ' + (Math.abs(dn) === 1 ? 'trening' : 'treningów') + ', ' + (dk >= 0 ? '+' : '−') + fmtKm(Math.abs(dk)) + ' km względem ' + MONTH_SHORT[prev.m];
+      }
+      head.innerHTML = '<div class="mn">' + MONTH_FULL[g.m] + (g.y !== new Date().getFullYear() ? ' ' + g.y : '') + '</div>'
+        + '<div class="ms">' + plTreningi(t.n) + ' · ' + fmtKm(t.km) + ' km · ' + fmtInt(t.kcal) + ' kcal · ' + fmtHms(t.sec) + '</div>'
+        + (delta ? '<div class="md">' + delta + '</div>' : '');
+      list.appendChild(head);
+      const wrap = document.createElement('div'); wrap.className = 'ivhist';
+      g.items.forEach(sess=>{
+        const open = ivOpenId === sess.id;
+        const row = document.createElement('div'); row.className = 'ivhrow'; row.style.cssText = 'flex-direction:column;align-items:stretch;cursor:pointer;';
+        const top = document.createElement('div'); top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;';
+        const left = document.createElement('div');
+        const main = document.createElement('div'); main.className = 'ivhmain';
+        main.textContent = dateLabel(sess.ts) + ' · ' + fmtDur(sess.doneSec) + ' · ' + fmtKm(sess.km) + ' km · ' + Math.round(sess.kcal) + ' kcal';
+        if(!sess.completed){ const tag = document.createElement('span'); tag.className = 'ivtag'; tag.textContent = 'przerwany'; main.appendChild(tag); }
+        const sub = document.createElement('div'); sub.className = 'ivhsub';
+        sub.textContent = 'nachylenie ' + String(sess.incline).replace('.', ',') + '% · waga ' + String(sess.weight).replace('.', ',') + ' kg';
+        left.appendChild(main); left.appendChild(sub);
+        const chev = document.createElement('span'); chev.textContent = open ? '⌄' : '›'; chev.style.cssText = 'color:var(--text-muted);';
+        top.appendChild(left); top.appendChild(chev); row.appendChild(top);
+        if(open){
+          const det = document.createElement('div'); det.style.cssText = 'margin-top:8px;';
+          const pl = document.createElement('div'); pl.className = 'ivhsub'; pl.textContent = 'Plan z tego dnia: ' + fmtDur(sess.plannedSec);
+          det.appendChild(pl);
+          const chips = document.createElement('div'); chips.style.cssText = 'display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;font-family:var(--font-mono);font-size:11px;';
+          let acc = 0;
+          (sess.steps || []).forEach(st=>{
+            const c = document.createElement('span');
+            const stopHere = !sess.completed && sess.doneSec >= acc && sess.doneSec < acc + st.sec;
+            c.textContent = fmtSpeed(st.speed) + ' · ' + fmtDur(st.sec) + (stopHere ? ' ▮' : '');
+            c.style.cssText = 'background:' + (stopHere ? 'rgba(224,184,92,.18)' : 'var(--surface-2)') + ';border-radius:4px;padding:2px 6px;' + (stopHere ? 'color:#E0B85C;' : '');
+            chips.appendChild(c); acc += st.sec;
+          });
+          det.appendChild(chips);
+          const del = document.createElement('button');
+          del.type = 'button'; del.textContent = 'Usuń trening'; del.style.cssText = 'margin-top:10px;background:none;border:none;color:var(--danger);font-size:12px;padding:0;cursor:pointer;font-family:var(--font-body);';
+          del.addEventListener('click', e=>{
+            e.stopPropagation();
+            if(confirm('Usunąć ten trening z historii?')){
+              d.sessions = d.sessions.filter(x=> x.id !== sess.id); ivOpenId = null;
+              saveState(); renderIvHistory(); updateBackupNote();
+            }
+          });
+          det.appendChild(del); row.appendChild(det);
+        }
+        row.addEventListener('click', ()=>{ ivOpenId = (ivOpenId === sess.id ? null : sess.id); renderIvHistory(); });
+        wrap.appendChild(row);
+      });
+      list.appendChild(wrap);
+    });
+  }
+
+  function renderInterval(){
+    const d = iv();
+    $('ivIncline').value = String(d.incline).replace('.', ',');
+    const hint = getWeight().note;
+    $('ivWeightHint').textContent = hint;
+    renderIvSteps();
+    updateIvSummary();
+    if(!$('ivHistView').classList.contains('hidden')) renderIvHistory();
+  }
+
+  // ---------- trening na żywo ----------
+  let run = null, runTimer = null, audioCtx = null, wakeLock = null;
+
+  function saveRun(){
+    try{ if(run) localStorage.setItem(RUN_KEY, JSON.stringify(run)); }catch(e){}
+  }
+  function clearRun(){
+    try{ localStorage.removeItem(RUN_KEY); }catch(e){}
+    run = null;
+  }
+  function runElapsedSec(){
+    if(!run) return 0;
+    if(run.ended) return run.endedElapsed;
+    const ref = run.pausedAt || Date.now();
+    return Math.max(0, (ref - run.startTs - run.pausedTotal) / 1000);
+  }
+  function findStep(steps, elapsed){
+    let acc = 0;
+    for(let i = 0; i < steps.length; i++){
+      if(elapsed < acc + steps[i].sec) return {idx: i, into: elapsed - acc, left: acc + steps[i].sec - elapsed};
+      acc += steps[i].sec;
+    }
+    return null;
+  }
+
+  function beep(freq, dur){
+    try{
+      if(!audioCtx) return;
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      const t = audioCtx.currentTime;
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    }catch(e){}
+  }
+  function cue(kind){
+    try{
+      if(navigator.vibrate) navigator.vibrate(kind === 'tick' ? 60 : (kind === 'end' ? [300,120,300,120,300] : [250,120,250]));
+    }catch(e){}
+    beep(kind === 'tick' ? 660 : 880, kind === 'tick' ? 0.12 : (kind === 'end' ? 0.9 : 0.45));
+  }
+
+  async function acquireWake(){
+    try{
+      if('wakeLock' in navigator && !wakeLock){
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', ()=>{ wakeLock = null; });
+      }
+    }catch(e){}
+  }
+  function releaseWake(){
+    try{ if(wakeLock) wakeLock.release(); }catch(e){}
+    wakeLock = null;
+  }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState === 'visible' && run && !run.ended){
+      if(!run.pausedAt) acquireWake();
+      tick();
+    }
+  });
+
+  function startTimer(){ stopTimer(); runTimer = setInterval(tick, 250); }
+  function stopTimer(){ if(runTimer){ clearInterval(runTimer); runTimer = null; } }
+
+  function openRunner(){
+    $('runner').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRunner(){
+    $('runner').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function showLive(){
+    $('rLive').classList.remove('hidden');
+    $('rSummary').classList.add('hidden');
+    updateRunnerButtons();
+  }
+  function updateRunnerButtons(){
+    $('rPause').textContent = (run && run.pausedAt) ? 'Wznów' : 'Pauza';
+  }
+
+  function paintRunner(pos, el, total){
+    const st = run.steps[pos.idx];
+    $('rStage').textContent = (run.pausedAt ? 'Pauza · etap ' : 'Etap ') + (pos.idx + 1) + ' z ' + run.steps.length;
+    $('rSpeed').textContent = fmtSpeed(st.speed);
+    const sp = run.steps.map(s=> s.speed), mn = Math.min(...sp), mx = Math.max(...sp);
+    let cls = 'rs-mid';
+    if(mx > mn){ const f = (st.speed - mn) / (mx - mn); cls = f <= 0.25 ? 'rs-low' : (f >= 0.75 ? 'rs-high' : 'rs-mid'); }
+    $('rSpeed').className = 'rspeed ' + cls;
+    $('rTime').textContent = fmtClock(Math.ceil(pos.left));
+    const nx = run.steps[pos.idx + 1];
+    $('rNext').textContent = nx ? ('Dalej: ' + fmtSpeed(nx.speed) + ' km/h · ' + fmtDur(nx.sec)) : 'Ostatni etap';
+    $('rBarFill').style.width = (el / total * 100).toFixed(1) + '%';
+    const s = computeStats(run.steps, el, run.incline, run.weight);
+    $('rElapsed').textContent = fmtClock(el) + ' / ' + fmtClock(total);
+    $('rDist').textContent = fmtKm(s.km) + ' km';
+    $('rKcal').textContent = Math.round(s.kcal) + ' kcal';
+  }
+
+  function tick(){
+    if(!run || run.ended) return;
+    const el = runElapsedSec();
+    const total = totalSec(run.steps);
+    if(el >= total){ endRun('done'); return; }
+    const pos = findStep(run.steps, el);
+    if(!pos) return;
+    if(pos.idx !== run.lastIdx){
+      if(run.lastIdx !== null && run.lastIdx !== undefined && !run.pausedAt) cue('change');
+      run.lastIdx = pos.idx; run.lastCountdown = null;
+    }
+    const remaining = Math.ceil(pos.left);
+    if(!run.pausedAt && remaining <= 5 && remaining >= 1 && run.lastCountdown !== remaining){
+      run.lastCountdown = remaining;
+      if(remaining === 5){ if(pos.idx < run.steps.length - 1) cue('change'); }   // zapowiedź zmiany etapu
+      else if(remaining <= 3) cue('tick');
+    }
+    paintRunner(pos, el, total);
+  }
+
+  function startRun(){
+    const d = iv();
+    const incline = num($('ivIncline').value), weight = getWeight().kg;
+    if(isNaN(incline) || incline < 0 || incline > 30){ showToast('Nachylenie: od 0 do 30%'); return; }
+    if(!d.steps.length || d.steps.some(s=> !(s.speed > 0) || !(s.sec > 0))){ showToast('Popraw etapy planu'); return; }
+    d.incline = incline; d.lastWeight = weight; saveState();
+    try{ audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); }catch(e){}
+    run = {
+      steps: d.steps.map(s=> ({speed: s.speed, sec: s.sec})),
+      startTs: Date.now(), pausedAt: null, pausedTotal: 0,
+      incline, weight, ended: null, endedElapsed: 0, endedAt: 0,
+      lastIdx: null, lastCountdown: null
+    };
+    saveRun(); openRunner(); showLive();
+    cue('change'); acquireWake(); tick(); startTimer();
+  }
+
+  function togglePause(){
+    if(!run || run.ended) return;
+    if(run.pausedAt){ run.pausedTotal += Date.now() - run.pausedAt; run.pausedAt = null; acquireWake(); }
+    else { run.pausedAt = Date.now(); }
+    saveRun(); updateRunnerButtons(); tick();
+  }
+
+  function endRun(kind){
+    if(!run || run.ended) return;
+    const total = totalSec(run.steps);
+    const el = Math.min(runElapsedSec(), total);
+    run.ended = kind;
+    run.endedElapsed = (kind === 'done') ? total : el;
+    run.endedAt = Date.now();
+    stopTimer(); releaseWake();
+    if(kind === 'done') cue('end');
+    saveRun(); showSummary();
+  }
+
+  function showSummary(){
+    const total = totalSec(run.steps);
+    const s = computeStats(run.steps, run.endedElapsed, run.incline, run.weight);
+    $('rLive').classList.add('hidden');
+    $('rSummary').classList.remove('hidden');
+    $('rSumTitle').textContent = run.ended === 'done' ? 'Trening ukończony' : 'Trening przerwany';
+    const rows = [
+      ['Czas', fmtClock(run.endedElapsed) + (run.ended === 'done' ? '' : ' z ' + fmtClock(total)), false],
+      ['Dystans', fmtKm(s.km) + ' km', false],
+      ['Kalorie (szacunek)', '≈ ' + Math.round(s.kcal) + ' kcal', true],
+      ['Nachylenie', String(run.incline).replace('.', ',') + '%', false],
+      ['Waga', String(run.weight).replace('.', ',') + ' kg', false]
+    ];
+    $('rSumRows').innerHTML = rows.map(r=> '<div class="rsum-row' + (r[2] ? ' main' : '') + '"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('');
+    $('rBack').classList.toggle('hidden', run.ended === 'done');
+  }
+
+  function backToRun(){
+    if(!run || run.ended !== 'stopped') return;
+    const now = Date.now();
+    run.pausedAt = now;
+    run.pausedTotal = now - run.startTs - run.endedElapsed * 1000; // czas treningu zostaje dokładnie taki, jaki był przy przerwaniu
+    run.ended = null; run.lastIdx = null; run.lastCountdown = null;
+    saveRun(); showLive(); tick(); startTimer();
+  }
+
+  function saveRunSession(){
+    if(!run || !run.ended) return;
+    const s = computeStats(run.steps, run.endedElapsed, run.incline, run.weight);
+    iv().sessions.push({
+      id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+      ts: run.startTs,
+      steps: run.steps.map(x=> ({speed: x.speed, sec: x.sec})),   // migawka planu z dnia treningu
+      incline: run.incline, weight: run.weight,
+      plannedSec: totalSec(run.steps), doneSec: Math.round(run.endedElapsed),
+      completed: run.ended === 'done',
+      km: Math.round(s.km * 1000) / 1000, kcal: Math.round(s.kcal)
+    });
+    saveState();
+    clearRun(); closeRunner(); ivOpenId = null; renderInterval(); showIvSub('hist'); updateBackupNote();
+    showToast('Trening zapisany ✓');
+  }
+  function discardRun(){
+    if(!confirm('Odrzucić ten trening bez zapisywania?')) return;
+    clearRun(); closeRunner(); stopTimer(); releaseWake();
+  }
+
+  function resumeRunFromStorage(){
+    let raw = null;
+    try{ raw = localStorage.getItem(RUN_KEY); }catch(e){}
+    if(!raw) return;
+    try{
+      const r = JSON.parse(raw);
+      if(!r || !Array.isArray(r.steps) || !r.steps.length || !r.startTs){ clearRun(); return; }
+      if(!r.ended && Date.now() - r.startTs > 8*3600*1000){ clearRun(); return; }
+      run = r; run.lastIdx = null; run.lastCountdown = null;
+      showTab('interval');
+      openRunner();
+      if(run.ended){ showSummary(); }
+      else { showLive(); tick(); if(run && !run.ended){ startTimer(); if(!run.pausedAt) acquireWake(); } }
+    }catch(e){ clearRun(); }
+  }
+
+  // ---------- zdarzenia widoku Interwał ----------
+  $('ivAddStep').addEventListener('click', ()=>{
+    const d = iv();
+    let pos = parseInt($('ivAddPos').value, 10);
+    if(isNaN(pos)) pos = d.steps.length + 1;
+    pos = Math.max(1, Math.min(d.steps.length + 1, pos));
+    const src = d.steps[Math.max(0, pos - 2)] || {speed: 8, sec: 120};   // kopia etapu poprzedzającego
+    d.steps.splice(pos - 1, 0, {speed: src.speed, sec: src.sec});
+    saveState(); renderIvSteps(); updateIvSummary();
+    showToast('Dodano etap ' + pos + ' – ustaw prędkość i czas');
+  });
+
+  $('ivIncline').addEventListener('input', updateIvSummary);
+  $('ivStart').addEventListener('click', startRun);
+  document.querySelectorAll('.ivsegbtn').forEach(b=> b.addEventListener('click', ()=> showIvSub(b.dataset.sub)));
+  $('rPause').addEventListener('click', togglePause);
+  $('rStop').addEventListener('click', ()=> endRun('stopped'));
+  $('rSave').addEventListener('click', saveRunSession);
+  $('rBack').addEventListener('click', backToRun);
+  $('rDiscard').addEventListener('click', discardRun);
+  $('runner').addEventListener('click', ()=>{ try{ if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); }catch(e){} });
+  $('manualSaveBtn2').addEventListener('click', ()=> $('manualSaveBtn').click());
+  $('backupBtn2').addEventListener('click', ()=> $('backupBtn').click());
+
+  // =====================================================================
+  // ZAKŁADKA WAGA
+  // =====================================================================
+  const WG = (function(){
+  const H = 1.93, DAY = 86400000;
+  const MF = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
+  const MS = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'], DN = ['nd','pn','wt','śr','cz','pt','sb'];
+  const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const ms = s => Date.parse(s+'T12:00:00');
+  const fromMs = t => iso(new Date(t));
+  const f1 = x => (Math.round(x*10)/10).toFixed(1).replace('.',',');
+  const f2 = x => (Math.round(x*100)/100).toFixed(2).replace('.',',');
+  const dlabel = s => { const d = new Date(ms(s)); return d.getDate()+' '+MS[d.getMonth()]; };
+  const dlong = s => { const d = new Date(ms(s)); return DN[d.getDay()]+' '+d.getDate()+' '+MS[d.getMonth()]; };
+  let range = 90, shown = 10, today = iso(new Date());
+  let data = {w:{}, plans:[]};
+  
+  function loadData(){
+    today = iso(new Date());
+    const w = {}, bw = state.bodyWeight || {};
+    Object.keys(bw).forEach(wk=>{ (bw[wk]||[]).forEach((v,i)=>{ if(v>0) w[fromMs(ms(wk)+i*DAY)] = v; }); });
+    data = {w, plans: (state.weightPlan && Array.isArray(state.weightPlan.plans)) ? state.weightPlan.plans : []};
+  }
+  function putWeight(dateStr, kg){
+    const d = new Date(ms(dateStr)), wk = toKey(getMonday(d)), idx = (d.getDay()+6)%7;
+    setWeightValue(wk, idx, kg);
+  }
+  const toast = showToast;
+  const curPlan = () => data.plans.length ? data.plans[data.plans.length-1] : null;
+  const dates = () => Object.keys(data.w).sort();
+  const lastEntry = () => { const d = dates(); return d.length ? {d:d[d.length-1], kg:data.w[d[d.length-1]]} : null; };
+  function trendAt(dateStr){            // średnia pomiarów z 7 dni do podanej daty
+    const t = ms(dateStr); let s = 0, n = 0;
+    for(let k=0;k<7;k++){ const v = data.w[fromMs(t-k*DAY)]; if(v!=null){ s+=v; n++; } }
+    return n ? s/n : null;
+  }
+  function plannedAt(t){                // wartość planu w danym dniu (plany obowiązują od daty startu)
+    const P = data.plans; let p = null;
+    for(const q of P){ if(ms(q.start) <= t) p = q; }
+    if(!p) return null;
+    const a = ms(p.start), b = ms(p.goalDate); if(t > b) return p.goalKg;
+    return p.startKg + (p.goalKg - p.startKg) * (t-a)/(b-a);
+  }
+  function segs(){                      // odcinki linii planu: każdy plan do startu następnego
+    return data.plans.map((p,i)=>{
+      const a = ms(p.start), nxt = data.plans[i+1];
+      const b = nxt ? ms(nxt.start) : ms(p.goalDate);
+      const kgB = p.startKg + (p.goalKg-p.startKg)*(b-a)/(ms(p.goalDate)-a);
+      return {a, b, ka:p.startKg, kb:kgB};
+    });
+  }
+  
+  function drawChart(){
+    const last = lastEntry(), now = ms(today);
+    const pl = curPlan(), goalT = pl ? ms(pl.goalDate) : null;
+    if(!dates().length){ $('wgChart').innerHTML = '<div class="wgnote" style="padding:30px 0;text-align:center">Wykres pojawi się po pierwszym wpisie.</div>'; return; }
+    const first = ms(dates()[0]);
+    let t0, t1 = now;
+    if(range === 'cel' && pl){ t0 = ms(data.plans[0].start); t1 = goalT; } else if(range === 'cel'){ t0 = now - 90*DAY; }
+    else if(range === 'all'){ t0 = first; } else { t0 = now - range*DAY; }
+    const pts = dates().filter(d => ms(d) >= t0 && ms(d) <= now).map(d => ({t:ms(d), v:data.w[d]}));
+    const tr = []; const step = Math.max(1, Math.round((now-t0)/DAY/80));
+    for(let t=t0; t<=now; t+=step*DAY){ const v = trendAt(fromMs(t)); if(v!=null) tr.push({t, v}); }
+    const tv = trendAt(today); if(tv!=null && (!tr.length || tr[tr.length-1].t < now)) tr.push({t:now, v:tv});
+    const S = segs().map(s => ({a:Math.max(s.a,t0), b:Math.min(s.b,t1), orig:s})).filter(s=> s.a < s.b);
+    S.forEach(s=>{ const o=s.orig, len=o.b-o.a, f=t=>o.ka+(o.kb-o.ka)*(t-o.a)/len; s.ka=f(s.a); s.kb=f(s.b); });
+    let vals = pts.map(p=>p.v).concat(tr.map(p=>p.v));
+    S.forEach(s=>{ vals.push(s.ka, s.kb); });
+    if(range === 'cel' && pl) vals.push(pl.goalKg);
+    let lo = Math.floor(Math.min(...vals) - 0.5), hi = Math.ceil(Math.max(...vals) + 0.5);
+    if(hi - lo < 3){ const m = (hi+lo)/2; lo = m-1.5; hi = m+1.5; }
+    const W=330, Ht=170, L=32, R=6, T=8, B=22, X = t => L + (t-t0)/(t1-t0)*(W-L-R), Y = v => T + (hi-v)/(hi-lo)*(Ht-T-B);
+    let g = '';
+    const stepY = (hi-lo) > 12 ? 4 : ((hi-lo) > 6 ? 2 : 1);
+    for(let v=Math.ceil(lo/stepY)*stepY; v<=hi; v+=stepY){ g += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W-R}" y2="${Y(v).toFixed(1)}" stroke="#3A3C40" stroke-width="0.5"/><text x="0" y="${(Y(v)+3).toFixed(1)}" font-size="10" fill="#8C8A84">${v}</text>`; }
+    if(range === 'cel' && pl){ g += `<line x1="${X(now).toFixed(1)}" y1="${T}" x2="${X(now).toFixed(1)}" y2="${Ht-B}" stroke="#555" stroke-width="0.6" stroke-dasharray="2 3"/><text x="${X(now).toFixed(1)}" y="${T+8}" font-size="9" fill="#8C8A84" text-anchor="middle">dziś</text>`; }
+    S.forEach(s=>{ g += `<line x1="${X(s.a).toFixed(1)}" y1="${Y(s.ka).toFixed(1)}" x2="${X(s.b).toFixed(1)}" y2="${Y(s.kb).toFixed(1)}" stroke="#6FA8DC" stroke-width="1.8" stroke-dasharray="5 4"/>`; });
+    if(pts.length > 1) g += `<polyline fill="none" stroke="#6B6A64" stroke-width="1" points="${pts.map(p=>X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')}"/>`;
+    if(pts.length <= 45) pts.forEach(p=>{ g += `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="1.8" fill="#8C8A84"/>`; });
+    if(tr.length > 1) g += `<polyline fill="none" stroke="#C9A84F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${tr.map(p=>X(p.t).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')}"/>`;
+    if(last) g += `<circle cx="${X(Math.min(ms(last.d),now)).toFixed(1)}" cy="${Y(last.kg).toFixed(1)}" r="4" fill="#C9A84F"/>`;
+    if(range === 'cel' && pl) g += `<circle cx="${X(goalT).toFixed(1)}" cy="${Y(pl.goalKg).toFixed(1)}" r="4" fill="none" stroke="#6FA8DC" stroke-width="2"/><text x="${(X(goalT)-6).toFixed(1)}" y="${(Y(pl.goalKg)-8).toFixed(1)}" font-size="10" fill="#6FA8DC" text-anchor="end">${f1(pl.goalKg)}</text>`;
+    g += `<text x="${L}" y="${Ht-6}" font-size="10" fill="#8C8A84">${dlabel(fromMs(t0))}</text><text x="${W-R}" y="${Ht-6}" font-size="10" fill="#8C8A84" text-anchor="end">${range==='cel' && pl ? dlabel(pl.goalDate)+' '+new Date(goalT).getFullYear() : dlabel(today)}</text>`;
+    $('wgChart').innerHTML = `<svg viewBox="0 0 ${W} ${Ht}" width="100%" role="img" aria-label="Wykres wagi: pomiary, trend i plan">${g}</svg>`;
+  }
+  
+  function render(){
+    loadData();
+    const last = lastEntry(), pl = curPlan();
+    $('wgTodayLbl').textContent = 'Dziś, ' + dlong(today);
+    const prev = dates().filter(d=>d<today).pop();
+    $('wgLastNote').textContent = data.w[today] != null ? 'Dzisiejszy wpis jest zapisany. Zapisz ponownie, żeby go poprawić.' : (prev ? 'Ostatni wpis: ' + f1(data.w[prev]) + ' kg (' + dlong(prev) + ').' : 'Brak wpisów. Wpisz pierwszą wagę.');
+    if(document.activeElement !== $('wgCur')) $('wgCur').value = f1(data.w[today] != null ? data.w[today] : (last ? last.kg : 100));
+    // kafelki
+    const tNow = trendAt(today), t30 = trendAt(fromMs(ms(today)-30*DAY));
+    const ch = (tNow!=null && t30!=null) ? tNow - t30 : null;
+    const kg = last ? last.kg : 100, bmi = kg/(H*H), cat = bmi<18.5?'niedowaga':bmi<25?'norma':bmi<30?'nadwaga':'otyłość';
+    const left = (last && pl) ? last.kg - pl.goalKg : 0, dleft = pl ? Math.round((ms(pl.goalDate)-ms(today))/DAY) : 0;
+    $('wgTiles').innerHTML =
+     `<div class="wgtile"><div class="wglbl">Zmiana, 30 dni</div><div class="v">${ch==null?'—':(ch>0?'+':'−')+f1(Math.abs(ch))+' kg'}</div><div class="s">${t30==null?'za mało danych':'z '+f1(t30)+' kg (trend)'}</div></div>`+
+     `<div class="wgtile"><div class="wglbl">BMI (193 cm)</div><div class="v">${f1(bmi)}</div><div class="s">${cat}</div></div>`+
+     (pl ? `<div class="wgtile"><div class="wglbl">Do celu ${f1(pl.goalKg)} kg</div><div class="v">${left>0?f1(left)+' kg':'cel osiągnięty'}</div><div class="s">${dleft>0?dleft+' dni (do '+dlabel(pl.goalDate)+' '+pl.goalDate.slice(0,4)+')':'termin minął'}</div></div>` : `<div class="wgtile"><div class="wglbl">Do celu</div><div class="v">—</div><div class="s">ustaw plan poniżej</div></div>`)+
+     `<div class="wgtile"><div class="wglbl">Tempo (4 tyg.)</div><div class="v">${pace()==null?'—':(pace()>=0?'−':'+')+f2(Math.abs(pace()))+' kg/tydz.'}</div><div class="s">potrzebne: ${needPace()==null?'—':f2(needPace())+' kg/tydz.'}</div></div>`;
+    // zakres
+    const opts = [[30,'30 dni'],[90,'90 dni'],[365,'rok'],['all','wszystko'],['cel','do celu']];
+    $('wgSeg').innerHTML = opts.map(o=>`<button data-r="${o[0]}" class="${String(range)===String(o[0])?'on':''}">${o[1]}</button>`).join('');
+    $('wgSeg').querySelectorAll('button').forEach(b=> b.onclick = ()=>{ range = isNaN(+b.dataset.r) ? b.dataset.r : +b.dataset.r; render(); });
+    drawChart(); status(); planForm(); list();
+  }
+  function pace(){ const a = trendAt(today), b = trendAt(fromMs(ms(today)-28*DAY)); return (a==null||b==null) ? null : (b-a)/4; }  // kg/tydz., dodatnie = spadek
+  function needPace(){ const l = lastEntry(), pl = curPlan(); if(!pl) return null; const w = (ms(pl.goalDate)-ms(today))/DAY/7; return (l && w>0) ? (l.kg-pl.goalKg)/w : null; }
+  function status(){
+    const tv = trendAt(today), pt = plannedAt(ms(today)), pl = curPlan();
+    if(!pl){ $('wgStatus').textContent = ''; return; }
+    if(tv==null || pt==null){ $('wgStatus').textContent=''; return; }
+    const d = tv - pt;       // dodatnie = powyżej planu = za planem
+    let h = Math.abs(d) < 0.15 ? '<b style="color:var(--good)">Dokładnie według planu</b>' : (d>0 ? `<b style="color:var(--danger)">${f1(d)} kg za planem</b>` : `<b style="color:var(--good)">${f1(-d)} kg przed planem</b>`);
+    const p = pace(); let fc = '';
+    if(p!=null && p>0.02){ const l=lastEntry(); const days = (l.kg-pl.goalKg)/p*7; if(days>0){ const t = ms(today)+days*DAY, dw = Math.round((t-ms(pl.goalDate))/DAY/7);
+        fc = `<br>W obecnym tempie dojdziesz do ${f1(pl.goalKg)} kg około <b>${dlabel(fromMs(t))} ${new Date(t).getFullYear()}</b>` + (Math.abs(dw)>=1 ? ` (${Math.abs(dw)} tyg. ${dw>0?'później':'wcześniej'} niż w planie).` : ' (zgodnie z planem).'); } }
+    else if(p!=null) fc = '<br>W ostatnich 4 tygodniach waga nie spada, więc prognozy daty brak.';
+    $('wgStatus').innerHTML = h + ' (trend dziś ' + f1(tv) + ' kg, plan ' + f1(pt) + ' kg).' + fc;
+  }
+  function save(){ state.weightPlan = {plans: data.plans}; saveState(); }
+  function planForm(){
+    const pl = curPlan();
+    if(!pl){
+      if(document.activeElement !== $('wgGoalKg') && !$('wgGoalKg').value) $('wgGoalKg').value = '90,0';
+      if(document.activeElement !== $('wgGoalDate') && !$('wgGoalDate').value) $('wgGoalDate').value = '2027-07-01';
+      $('wgSavePlan').textContent = 'Zapisz plan';
+      $('wgPlanNote').textContent = 'Ustaw wagę docelową i datę, a na wykresie pojawi się linia planu oraz prognoza. Wartości są propozycją, zmień je na swoje.';
+      return;
+    }
+    $('wgSavePlan').textContent = 'Zapisz plan od dziś';
+    if(document.activeElement !== $('wgGoalKg')) $('wgGoalKg').value = f1(pl.goalKg);
+    if(document.activeElement !== $('wgGoalDate')) $('wgGoalDate').value = pl.goalDate;
+    $('wgPlanNote').textContent = 'Plan obowiązuje od ' + dlabel(pl.start) + ' ' + pl.start.slice(0,4) + ' (start ' + f1(pl.startKg) + ' kg). Zmiana celu lub daty zaczyna nowy plan od dziś, a stary zostaje na wykresie do tego dnia.';
+  }
+  function list(){
+    const ds = dates().reverse(), box = $('wgList'); box.innerHTML = ''; let curM = null, count = 0, html = '';
+    for(let i=0;i<ds.length && count<shown;i++,count++){
+      const d = ds[i], dt = new Date(ms(d)), key = dt.getFullYear()*12+dt.getMonth();
+      if(key !== curM){ curM = key; html += `<div class="wgmonth">${MF[dt.getMonth()]}${dt.getFullYear()!==new Date().getFullYear()?' '+dt.getFullYear():''}</div>`; }
+      const pv = ds[i+1], diff = pv ? data.w[d]-data.w[pv] : null;
+      const dc = diff==null ? '' : (Math.abs(diff)<0.05 ? `<span style="color:var(--text-muted)">0,0</span>` : `<span style="color:${diff<0?'var(--good)':'var(--danger)'}">${diff<0?'−':'+'}${f1(Math.abs(diff))}</span>`);
+      html += `<div class="wgitem"><span>${dlong(d)}</span><span>${f1(data.w[d])} kg</span><span>${dc}</span></div>`;
+    }
+    box.innerHTML = html + (shown < ds.length ? '<button class="wgmore" id="wgMore">Pokaż więcej</button>' : '');
+    if($('wgMore')) $('wgMore').onclick = ()=>{ shown += 20; list(); };
+  }
+  
+  function parseKg(v){ const x = parseFloat(String(v).replace(',','.')); return isNaN(x) ? null : x; }
+  $('wgMinus').onclick = ()=>{ const x = parseKg($('wgCur').value) || 100; $('wgCur').value = f1(Math.max(30, x-0.1)); };
+  $('wgPlus').onclick = ()=>{ const x = parseKg($('wgCur').value) || 100; $('wgCur').value = f1(Math.min(250, x+0.1)); };
+  $('wgCur').addEventListener('focus', e=> e.target.select());
+  $('wgSave').onclick = ()=>{
+    const x = parseKg($('wgCur').value);
+    if(x==null || x<30 || x>250){ toast('Wpisz wagę w kg (30–250)'); return; }
+    putWeight(today, Math.round(x*10)/10); render(); updateBackupNote(); toast('Zapisano ' + f1(x) + ' kg ✓');
+  };
+  $('wgSavePlan').onclick = ()=>{
+    loadData();
+    const kg = parseKg($('wgGoalKg').value), gd = $('wgGoalDate').value, l = lastEntry();
+    if(kg==null || kg<30 || kg>250){ toast('Podaj wagę docelową w kg'); return; }
+    if(!gd || ms(gd) <= ms(today)){ toast('Data celu musi być w przyszłości'); return; }
+    const startKg = trendAt(today) != null ? Math.round(trendAt(today)*10)/10 : (l ? l.kg : kg);
+    const lastP = curPlan();
+    if(lastP && lastP.start === today){ Object.assign(lastP, {goalKg:kg, goalDate:gd}); }
+    else data.plans.push({start:today, startKg, goalKg:kg, goalDate:gd});
+    save(); render(); updateBackupNote(); toast(lastP ? 'Nowy plan zapisany od dziś ✓' : 'Plan zapisany ✓');
+  };
+  return {render};
+  })();
+  $('manualSaveBtn3').addEventListener('click', ()=> $('manualSaveBtn').click());
+  $('backupBtn3').addEventListener('click', ()=> $('backupBtn').click());
+
   // Service worker: działanie offline i aktualizacje w miejscu (tylko pod stałym adresem http/https)
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
@@ -1014,17 +1963,21 @@
 
   render();
   updateBackupNote();
+  initTabs();
+  resumeRunFromStorage();
 
   // Jeśli localStorage jest pusty, a w IndexedDB został zapis - przywróć go automatycznie
-  if(state.habits.length === 0){
+  if(!hasData()){
     idbGet().then(raw=>{
       if(!raw) return;
       try{
         const parsed = JSON.parse(raw);
-        if(parsed && Array.isArray(parsed.habits) && parsed.habits.length > 0 && state.habits.length === 0){
+        const parsedHas = parsed && Array.isArray(parsed.habits) && (parsed.habits.length > 0 || (parsed.interval && Array.isArray(parsed.interval.sessions) && parsed.interval.sessions.length > 0));
+        if(parsedHas && !hasData()){
           state = parsed;
           try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
           render();
+          renderInterval();
           updateBackupNote();
           showToast('Przywrócono dane z zapasowej pamięci ✓');
         }
