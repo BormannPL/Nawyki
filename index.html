@@ -354,7 +354,7 @@
   #viewGym .date input{background:var(--sl-surface);color:var(--sl-text);border:1px solid var(--sl-border);border-radius:6px;padding:4px;color-scheme:dark}
   #viewGym .prog{font-size:12px;color:var(--sl-muted);margin-top:4px}
   #viewGym .prog b{color:var(--sl-good)}
-  #viewGym .grp{font-size:11px;letter-spacing:.1em;color:var(--sl-accent);margin:16px 2px 6px;text-transform:uppercase}
+  #viewGym .grp{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.1em;color:var(--sl-accent);margin:16px 2px 6px;text-transform:uppercase}
   #viewGym .ex{background:var(--sl-surface);border-radius:10px;padding:10px 10px 8px;margin-bottom:8px}
   #viewGym .exh{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
   #viewGym .exn{font-size:15px;font-weight:600;line-height:1.25}
@@ -385,6 +385,7 @@
   #viewGym .slsheet input[type=text],#viewGym .slsheet select{width:100%;background:var(--sl-bg);border:1px solid var(--sl-border);color:var(--sl-text);border-radius:8px;padding:11px;font-size:15px;margin-bottom:8px;color-scheme:dark}
   #viewGym .note{font-size:11px;color:var(--sl-muted);line-height:1.45;margin:6px 0}
   #viewGym .danger{color:var(--sl-danger)!important}
+  #viewGym .gadd{background:none;border:none;color:var(--sl-accent);font-size:12px;letter-spacing:0;text-transform:none;cursor:pointer;padding:2px 4px}
 
   /* ===== Zakładka Interwał ===== */
   .ivhead{display:flex; align-items:center; justify-content:space-between; padding-top:18px; margin-bottom:14px;}
@@ -2640,9 +2641,9 @@
   function workout(){
    const P=S.plans[W.plan];let h='';
    h+='<div class="top"><div class="trow"><button class="back" id="sl-back">‹</button><div class="tname">'+esc(P.name)+'</div><button class="date" id="sl-dt">'+(W.date===today()?'dziś · ':'')+dl(W.date)+' ✎</button></div><div class="prog" id="sl-prog"></div></div>';
-   let lg=-1;
+   let lg=-1;const hdr=gi=>'<div class="grp"><span>'+esc(P.groups[gi]?P.groups[gi].t:'Dodatkowe')+'</span><button class="gadd" data-addg="'+gi+'">+ ćwiczenie</button></div>';
    W.exs.forEach((w,i)=>{const f=find(w.id);if(!f)return;const e=f.e;
-    if(w.gi!==lg){lg=w.gi;h+='<div class="grp">'+esc(P.groups[w.gi]?P.groups[w.gi].t:'Dodatkowe')+'</div>'}
+    if(w.gi!==lg){for(let g=lg+1;g<=w.gi;g++)h+=hdr(g);lg=w.gi}
     const K=KINDS[e.kind];
     let title;
     if(e.free&&e.vkind!=='chip')title='<div class="exs" style="margin:0 0 2px">'+esc(e.name)+'</div><button class="pick'+(w.variant?'':' empty')+'" data-pick="'+i+'">'+(w.variant?esc(w.variant):'Wybierz ćwiczenie')+' ▾</button>';
@@ -2656,6 +2657,7 @@
       '</div>'});
     h+='<button class="plus" data-addset="'+i+'">+</button></div></div>';
    });
+   for(let g=lg+1;g<P.groups.length;g++)h+=hdr(g);
    h+='<button class="addex" id="sl-addex">+ Dodaj ćwiczenie</button>';
    h+='<div class="note">Dotknij numeru serii, żeby ją zaliczyć. Przytrzymaj numer, żeby ją usunąć. Zmiany w liczbie serii i ćwiczeń zapisują się w planie od tego treningu na przyszłość. Wcześniejsze treningi zostają bez zmian.</div>';
    h+='<div class="slbar"><button class="slbtn" id="sl-fin">Zakończ trening</button></div>';
@@ -2691,7 +2693,8 @@
     $('cl').onclick=closeSheet;
     $('ds1').onclick=()=>{sheet('<h3>Którą serię usunąć?</h3>'+w.sets.map((x,j)=>'<button class="opt" data-ds="'+j+'">Seria '+(j+1)+'</button>').join('')+'<button class="opt" id="sl-dc">Anuluj</button>');$('dc').onclick=closeSheet;document.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>{closeSheet();delSet(i,+b.dataset.ds)})};
     $('rm').onclick=()=>confirmBox('Usunąć „'+esc(e.name)+'” z planu? Zniknie od tego treningu.',()=>{const f=find(w.id);f.g.exs.splice(f.g.exs.indexOf(f.e),1);W.exs.splice(i,1);save();workout();toast('Usunięto z planu')})});
-   $('addex').onclick=addEx;
+   $('addex').onclick=()=>addEx(S.plans[W.plan].groups.length-1);
+   document.querySelectorAll('[data-addg]').forEach(b=>b.onclick=()=>addEx(+b.dataset.addg));
    $('fin').onclick=finish;
   }
   function delSet(i,j){const w=W.exs[i];
@@ -2708,11 +2711,12 @@
   function setVar(i,v){const w=W.exs[i],e=find(w.id).e;
    w.variant=v;e.variant=v;const t=tplSets(e,v);w.sets=clone(t).map(s=>(s.done=false,s));w.prev=hasVals(t)?clone(t):[];
    save();closeSheet();workout()}
-  function addEx(){
-   sheet('<h3>Nowe ćwiczenie</h3><input type="text" id="sl-an" placeholder="Nazwa ćwiczenia"><select id="sl-ak">'+Object.keys(KIND_NAMES).filter(k=>k!=='stairs').map(k=>'<option value="'+k+'">'+KIND_NAMES[k]+'</option>').join('')+'</select><div class="note">Dodane ćwiczenie trafi na koniec planu i zostanie w nim na stałe.</div><button class="slbtn" id="sl-aok">Dodaj do planu</button>');
+  function addEx(gi0){
+   sheet('<h3>Nowe ćwiczenie</h3><input type="text" id="sl-an" placeholder="Nazwa ćwiczenia"><select id="sl-ag">'+S.plans[W.plan].groups.map((g,k)=>'<option value="'+k+'"'+(k===gi0?' selected':'')+'>Do grupy: '+esc(g.t)+'</option>').join('')+'</select><select id="sl-ak">'+Object.keys(KIND_NAMES).filter(k=>k!=='stairs').map(k=>'<option value="'+k+'">'+KIND_NAMES[k]+'</option>').join('')+'</select><div class="note">Ćwiczenie trafi na koniec wybranej grupy i zostanie w planie na stałe.</div><button class="slbtn" id="sl-aok">Dodaj do planu</button>');
    $('aok').onclick=()=>{const n=$('an').value.trim();if(!n)return;const kind=$('ak').value;
-    const e=E(n,kind,[blank(kind),blank(kind),blank(kind)]);const P=S.plans[W.plan];const gi=P.groups.length-1;P.groups[gi].exs.push(e);
-    W.exs.push({id:e.id,gi,variant:'',sets:clone(e.by['']).map(s=>(s.done=false,s)),prev:[]});save();closeSheet();workout();toast('Dodano do planu')};
+    const e=E(n,kind,[blank(kind),blank(kind),blank(kind)]);const P=S.plans[W.plan];const gi=+$('ag').value;P.groups[gi].exs.push(e);
+    let pos=W.exs.length;for(let k=0;k<W.exs.length;k++){if(W.exs[k].gi>gi){pos=k;break}}
+    W.exs.splice(pos,0,{id:e.id,gi,variant:'',sets:clone(e.by['']).map(s=>(s.done=false,s)),prev:[]});save();closeSheet();workout();toast('Dodano do planu')};
   }
   function finish(){
    const s=summary(),dn=W.exs.reduce((a,w)=>a+w.sets.filter(x=>x.done).length,0);
