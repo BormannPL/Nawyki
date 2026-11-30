@@ -96,8 +96,6 @@
   .filterchips button.active{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
 
   .daylabels{display:grid; grid-template-columns:1fr repeat(7, 25px); gap:3px; padding:2px 2px 6px; align-items:end;}
-  .weightrow{display:grid; grid-template-columns:1fr repeat(7, 25px); gap:3px; align-items:center; padding:5px 2px 9px; border-bottom:1px solid var(--border-soft);}
-  .weightrow-label{font-size:10.5px; color:var(--text-muted); font-weight:500;}
   .weightcell{width:25px; height:22px; border-radius:var(--radius-s); background:var(--surface); border:1px solid var(--border-soft); display:flex; align-items:center; justify-content:center;}
   .weightcell input{width:100%; height:100%; background:transparent; border:none; outline:none; text-align:center; color:var(--text); font-family:var(--font-mono); font-size:8.5px; font-weight:600; padding:0;}
   .weightcell input::-webkit-outer-spin-button, .weightcell input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
@@ -273,6 +271,55 @@
   #viewSteps .item:first-of-type{border-top:.5px solid var(--st-border)}
   #viewSteps .link{background:none;border:none;color:var(--st-danger);font-size:12px;padding:6px 0;cursor:pointer}
 
+
+  /* ===== Zakładka Angielski ===== */
+  #viewEnglish{--en-bg:#161617;--en-surface:#232527;--en-border:#3A3C40;--en-text:#ECE9E1;--en-muted:#8C8A84;--en-faint:#6B6A64;--en-accent:#C9A84F;--en-danger:#E0735F;--en-mono:ui-monospace,Menlo,Consolas,monospace;--en-serif:Georgia,serif;--en-sans:-apple-system,"Segoe UI",Roboto,sans-serif}
+  #viewEnglish .lbl{font-size:11px;color:var(--en-muted)}
+  #viewEnglish .card{background:var(--en-surface);border-radius:10px;padding:12px;margin-bottom:10px}
+  #viewEnglish .big{font:600 26px var(--en-mono);color:var(--en-accent)}
+  #viewEnglish .big small{font-size:12px;color:var(--en-muted);font-weight:400}
+  #viewEnglish .bar{height:5px;background:var(--en-bg);border-radius:3px;margin-top:8px}
+  #viewEnglish .bar i{display:block;height:5px;background:var(--en-accent);border-radius:3px}
+  #viewEnglish .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  #viewEnglish .two .card{margin:0}
+  #viewEnglish .num{font-size:20px;font-weight:600;color:var(--en-accent)}
+  #viewEnglish .btn{display:block;width:100%;background:var(--en-accent);color:#1A1508;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px}
+  #viewEnglish .btn.sec{background:var(--en-surface);color:var(--en-accent);font-weight:600}
+  #viewEnglish .sec-t{font-size:10.5px;letter-spacing:.06em;color:var(--en-muted);margin:14px 2px 6px;text-transform:uppercase}
+  #viewEnglish .deck{background:var(--en-surface);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+  #viewEnglish .deck b{font-size:14px;font-weight:500}
+  #viewEnglish .deck div{font-size:11px;color:var(--en-muted);margin-top:2px}
+  #viewEnglish .add{border:1px dashed var(--en-border);border-radius:8px;padding:11px;text-align:center;font-size:13px;color:var(--en-accent);cursor:pointer;display:block}
+  #viewEnglish .set{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:8px 2px;border-bottom:.5px solid var(--en-border)}
+  #viewEnglish .set select{background:var(--en-surface);color:var(--en-text);border:1px solid var(--en-border);border-radius:6px;padding:5px}
+  #viewEnglish .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px}
+  #viewEnglish .link{background:none;border:none;color:var(--en-accent);font-size:14px;cursor:pointer;padding:6px 0}
+  #viewEnglish .timer{font:13px var(--en-mono);color:var(--en-muted)}
+  #viewEnglish .timer b{color:var(--en-accent);font-weight:600}
+  #viewEnglish .kind{text-align:center;font-size:11px;color:var(--en-muted);margin:10px 0 6px}
+  #viewEnglish .flash{background:var(--en-surface);border-radius:14px;padding:22px 16px;min-height:230px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+  #viewEnglish .q{font:500 24px/1.3 var(--en-serif)}
+  #viewEnglish .a{font:600 22px/1.3 var(--en-sans);color:var(--en-accent)}
+  #viewEnglish .sent{font-size:15px;line-height:1.5;color:#D8D5CC}
+  #viewEnglish .tr{font-size:13px;color:var(--en-muted)}
+  #viewEnglish .hr{border-top:.5px solid var(--en-border);margin:6px 0}
+  #viewEnglish .dlg{text-align:left;font-size:14.5px;line-height:1.55}
+  #viewEnglish .dlg p{margin:4px 0}
+  #viewEnglish .dlg b{color:var(--en-accent);font-weight:600;margin-right:6px}
+  #viewEnglish .rule{font-size:13px;line-height:1.5;text-align:left;color:#D8D5CC;background:var(--en-bg);border-radius:8px;padding:10px}
+  #viewEnglish .spk{background:none;border:none;color:var(--en-muted);font-size:20px;cursor:pointer;vertical-align:middle;padding:0 4px}
+  #viewEnglish .show{display:block;width:100%;background:var(--en-surface);border:1px solid var(--en-accent);color:var(--en-accent);border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-top:12px}
+  #viewEnglish .mini{background:none;border:none;color:var(--en-accent);font-size:12px;cursor:pointer;text-decoration:underline;padding:4px}
+  #viewEnglish .rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  #viewEnglish .rates button{border:none;border-radius:10px;padding:11px 4px;cursor:pointer;font-size:14px;font-weight:600}
+  #viewEnglish .rates small{display:block;font-weight:400;font-size:11px;color:var(--en-muted);margin-top:2px}
+  #viewEnglish .r1{background:#3A2420;color:#E0735F}
+  #viewEnglish .r2{background:#2F2A1C;color:#E0B85C}
+  #viewEnglish .r3{background:#1F2E24;color:#7BB487}
+  #viewEnglish .r4{background:#1F2A33;color:#6FA8DC}
+  #viewEnglish .sum{text-align:center;padding:26px 0}
+  #viewEnglish .sum .big{font-size:34px}
+
   /* ===== Zakładka Interwał ===== */
   .ivhead{display:flex; align-items:center; justify-content:space-between; padding-top:18px; margin-bottom:14px;}
   .ivtitle{font-family:var(--font-display); font-weight:600; font-size:19px; color:var(--text);}
@@ -385,7 +432,6 @@
       </div>
     </div>
     <div class="daylabels" id="dayLabels"></div>
-    <div class="weightrow" id="weightRow"></div>
   </div>
 
   <div id="habitList" class="habitlist"></div>
@@ -481,6 +527,10 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4c2 0 3 2 3 5s-1 4.5-3 4.5-3-1.5-3-4.5 1-5 3-5z"/><path d="M16.5 10c2 0 3 2 3 5s-1 5-3 5-3-2-3-5 1-5 3-5z"/></svg>
       Kroki
     </button>
+    <button class="tabbtn" type="button" data-tab="english">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 10h8M8 13h5"/></svg>
+      Angielski
+    </button>
   </div>
 </nav>
 
@@ -536,6 +586,8 @@
 <div class="card"><div class="seg" id="st-seg"></div><div id="st-chart"></div><div class="note" id="st-cnote"></div></div>
 <div id="st-list"></div>
 </div>
+
+<div class="wrap hidden" id="viewEnglish"><div id="en-app"></div><input type="file" id="en-file" accept=".json,application/json" style="display:none"></div>
 
 <div class="overlay" id="overlay"></div>
 
@@ -793,6 +845,22 @@
     habit.weight = newWeight;
   }
 
+  // Konfiguracja celu nawyku obowiązująca w danym tygodniu (zmiany działają tylko od tygodnia wprowadzenia w przód)
+  function habitCfg(habit, weekKey){
+    if(!habit.configHistory || !habit.configHistory.length || !weekKey) return habit;
+    let c = habit.configHistory[0];
+    for(const e of habit.configHistory){ if(e.fromWeek <= weekKey) c = e; else break; }
+    return Object.assign({}, habit, {statusType:c.statusType, measureType:c.measureType, targetMinutes:c.targetMinutes, direction:c.direction});
+  }
+  function setConfigFromWeek(habit, weekKey, cfg){
+    if(!habit.configHistory || !habit.configHistory.length){
+      habit.configHistory = [{fromWeek: habit.startWeek || '0000-01-01', statusType:habit.statusType, measureType:habit.measureType, targetMinutes:habit.targetMinutes ?? null, direction:habit.direction || 'min'}];
+    }
+    habit.configHistory = habit.configHistory.filter(e=> e.fromWeek < weekKey);
+    habit.configHistory.push(Object.assign({fromWeek: weekKey}, cfg));
+    habit.configHistory.sort((a,b)=> a.fromWeek < b.fromWeek ? -1 : (a.fromWeek > b.fromWeek ? 1 : 0));
+  }
+
   function calcHabit(habit, values, weightOverride){
     const direction = habit.direction || 'min';
     let O, P, pct;
@@ -838,33 +906,6 @@
     state.bodyWeight[weekKey][dayIdx] = value;
     saveState();
   }
-  function renderWeightRow(weekKey){
-    const row = document.getElementById('weightRow');
-    row.innerHTML = '';
-    const label = document.createElement('div');
-    label.className = 'weightrow-label';
-    label.textContent = 'Waga (kg)';
-    row.appendChild(label);
-    const values = readWeightArray(weekKey);
-    values.forEach((val, idx)=>{
-      const cell = document.createElement('div');
-      cell.className = 'weightcell';
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.step = '0.1';
-      input.inputMode = 'decimal';
-      input.placeholder = '–';
-      input.value = (val===null || val===undefined) ? '' : String(val);
-      input.addEventListener('blur', ()=>{
-        const raw = input.value.trim().replace(',', '.');
-        const num = raw==='' ? null : parseFloat(raw);
-        setWeightValue(weekKey, idx, (num===null || isNaN(num)) ? null : num);
-      });
-      input.addEventListener('keydown', (e)=>{ if(e.key==='Enter') input.blur(); });
-      cell.appendChild(input);
-      row.appendChild(cell);
-    });
-  }
 
   function render(){
     document.getElementById('weekRange').textContent = fmtRange(viewingMonday);
@@ -872,7 +913,6 @@
 
     const dl = document.getElementById('dayLabels');
     dl.innerHTML = '<span></span>' + DAY_LABELS.map(d=>`<span>${d}</span>`).join('');
-    renderWeightRow(weekKey);
 
     const list = document.getElementById('habitList');
     const empty = document.getElementById('emptyState');
@@ -891,7 +931,7 @@
     // overall score always computed from ALL habits, regardless of filter/search
     let sumQ = 0, sumR = 0;
     state.habits.filter(h=>isActiveInWeek(h, weekKey)).forEach(habit=>{
-      const {Q,R} = calcHabit(habit, readEntryArray(weekKey, habit.id), getWeightForWeek(habit, weekKey));
+      const {Q,R} = calcHabit(habitCfg(habit, weekKey), readEntryArray(weekKey, habit.id), getWeightForWeek(habit, weekKey));
       sumQ += Q; sumR += R;
     });
     const overall = sumR > 0 ? Math.round((sumQ/sumR)*100) : 0;
@@ -915,7 +955,7 @@
 
     visible.forEach(habit=>{
       const values = readEntryArray(weekKey, habit.id);
-      const {O,P,pct} = calcHabit(habit, values);
+      const {O,P,pct} = calcHabit(habitCfg(habit, weekKey), values);
 
       const row = document.createElement('div');
       row.className = 'habitrow';
@@ -1091,11 +1131,12 @@
     document.getElementById('sheetTitle').textContent = habit ? 'Edytuj nawyk' : 'Nowy nawyk';
     document.getElementById('fName').value = habit ? habit.name : '';
     document.getElementById('fOrder').value = habit ? (habit.order ?? '') : (state.habits.length + 1);
-    curStatus = habit ? habit.statusType : 'D';
-    curMeasure = habit ? habit.measureType : 'B';
-    curDirection = habit ? (habit.direction || 'min') : 'min';
+    const cfgNow = habit ? habitCfg(habit, toKey(viewingMonday)) : null;
+    curStatus = habit ? cfgNow.statusType : 'D';
+    curMeasure = habit ? cfgNow.measureType : 'B';
+    curDirection = habit ? (cfgNow.direction || 'min') : 'min';
     curWeight = habit ? getWeightForWeek(habit, toKey(viewingMonday)) : 3;
-    document.getElementById('fTarget').value = habit && habit.targetMinutes ? habit.targetMinutes : ((habit && habit.statusType==='T' && habit.measureType==='B' && (habit.direction||'min')==='min') ? 1 : '');
+    document.getElementById('fTarget').value = habit && cfgNow.targetMinutes ? cfgNow.targetMinutes : ((habit && cfgNow.statusType==='T' && cfgNow.measureType==='B' && (cfgNow.direction||'min')==='min') ? 1 : '');
     document.getElementById('deleteBtn').classList.toggle('hidden', !habit);
     updateSegUI();
     openSheetEl = sheet;
@@ -1131,7 +1172,16 @@
     const weekKey = toKey(viewingMonday);
     if(editingHabitId){
       const h = state.habits.find(h=>h.id===editingHabitId);
-      h.name=name; h.statusType=curStatus; h.measureType=curMeasure; h.targetMinutes=targetMinutes; h.direction=finalDirection;
+      h.name=name;
+      const oldCfg = habitCfg(h, weekKey);
+      const newCfg = {statusType:curStatus, measureType:curMeasure, targetMinutes, direction:finalDirection};
+      const changed = oldCfg.statusType!==newCfg.statusType || oldCfg.measureType!==newCfg.measureType || (oldCfg.targetMinutes ?? null)!==(newCfg.targetMinutes ?? null) || (oldCfg.direction||'min')!==newCfg.direction;
+      if(changed){
+        // Zmiana celu obowiązuje od bieżącego tygodnia (lub od oglądanego, jeśli jest przyszły) - nigdy wstecz
+        const currentKey = toKey(getMonday(new Date()));
+        setConfigFromWeek(h, weekKey > currentKey ? weekKey : currentKey, newCfg);
+        h.statusType=curStatus; h.measureType=curMeasure; h.targetMinutes=targetMinutes; h.direction=finalDirection;
+      }
       // Waga zapisywana tylko gdy faktycznie ją zmieniłeś - i tylko od tego tygodnia w przód
       if(getWeightForWeek(h, weekKey) !== curWeight){
         setWeightFromWeek(h, weekKey, curWeight);
@@ -1221,7 +1271,7 @@
     let sumQ=0, sumR=0;
     state.habits.filter(h=>isActiveInWeek(h, weekKey)).forEach(h=>{
       const arr = (state.weeks[weekKey] && state.weeks[weekKey][h.id]) || [0,0,0,0,0,0,0];
-      const {Q,R} = calcHabit(h, arr, getWeightForWeek(h, weekKey));
+      const {Q,R} = calcHabit(habitCfg(h, weekKey), arr, getWeightForWeek(h, weekKey));
       sumQ += Q; sumR += R;
     });
     return sumR > 0 ? (sumQ/sumR*100) : null;
@@ -1229,7 +1279,7 @@
   function habitPctForWeek(habit, weekKey){
     if(!isActiveInWeek(habit, weekKey)) return null;
     const arr = (state.weeks[weekKey] && state.weeks[weekKey][habit.id]) || [0,0,0,0,0,0,0];
-    const {pct} = calcHabit(habit, arr);
+    const {pct} = calcHabit(habitCfg(habit, weekKey), arr);
     return pct*100;
   }
   function buildBarChartSVG(points){
@@ -1331,7 +1381,7 @@
     return Object.keys(bw).some(k=> (bw[k] || []).some(v=> v > 0));
   }
   function hasData(){
-    return state.habits.length > 0 || hasWeights() || !!(state.steps && state.steps.byDate && Object.keys(state.steps.byDate).length) || !!(state.notes && state.notes.notes && state.notes.notes.length) || !!(state.interval && Array.isArray(state.interval.sessions) && state.interval.sessions.length > 0);
+    return state.habits.length > 0 || hasWeights() || !!(state.english && state.english.prog && Object.keys(state.english.prog).length) || !!(state.steps && state.steps.byDate && Object.keys(state.steps.byDate).length) || !!(state.notes && state.notes.notes && state.notes.notes.length) || !!(state.interval && Array.isArray(state.interval.sessions) && state.interval.sessions.length > 0);
   }
 
   function showTab(name){
@@ -1340,6 +1390,8 @@
     $('viewWeight').classList.toggle('hidden', name !== 'weight');
     $('viewNotes').classList.toggle('hidden', name !== 'notes');
     $('viewSteps').classList.toggle('hidden', name !== 'steps');
+    $('viewEnglish').classList.toggle('hidden', name !== 'english');
+    if(name !== 'english') EN.leave();
     document.querySelectorAll('.tabbtn').forEach(b=> b.classList.toggle('active', b.dataset.tab === name));
     try{ localStorage.setItem(TAB_KEY, name); }catch(e){}
     window.scrollTo(0,0);
@@ -1347,13 +1399,14 @@
     if(name === 'weight') WG.render();
     if(name === 'notes') NT.render();
     if(name === 'steps') ST.render();
+    if(name === 'english') EN.render();
     if(name === 'habits') render();
   }
   function initTabs(){
     document.querySelectorAll('.tabbtn').forEach(b=> b.addEventListener('click', ()=> showTab(b.dataset.tab)));
     let t = 'habits';
     try{ t = localStorage.getItem(TAB_KEY) || 'habits'; }catch(e){}
-    showTab(['interval','weight','notes','steps'].includes(t) ? t : 'habits');
+    showTab(['interval','weight','notes','steps','english'].includes(t) ? t : 'habits');
   }
 
   // ---------- dane interwału ----------
@@ -2237,6 +2290,150 @@
   })();
   $('manualSaveBtn4').addEventListener('click', ()=> $('manualSaveBtn').click());
   $('backupBtn4').addEventListener('click', ()=> $('backupBtn').click());
+
+  // =====================================================================
+  // ZAKŁADKA ANGIELSKI (FISZKI)
+  // =====================================================================
+  const EN = (function(){
+  const $=id=>document.getElementById('en-'+id);
+  const BUILTIN={"format": "nawyki-deck", "version": 1, "deck": {"id": "analityk-1", "name": "Praca analityka, część 1", "cards": [{"id": "a01", "type": "word", "pl": "interesariusz", "en": "stakeholder", "example": "We need sign-off from every stakeholder.", "examplePl": "Potrzebujemy akceptacji każdego interesariusza."}, {"id": "a02", "type": "word", "pl": "wymaganie", "en": "requirement", "example": "The client changed the requirements again.", "examplePl": "Klient znowu zmienił wymagania."}, {"id": "a03", "type": "word", "pl": "zakres (projektu)", "en": "scope", "example": "That feature is out of scope.", "examplePl": "Ta funkcja jest poza zakresem."}, {"id": "a04", "type": "word", "pl": "termin", "en": "deadline", "example": "We have to meet the deadline on Friday.", "examplePl": "Musimy dotrzymać terminu w piątek."}, {"id": "a05", "type": "word", "pl": "doprecyzować", "en": "to clarify", "example": "Could you clarify what you mean by 'soon'?", "examplePl": "Czy możesz doprecyzować, co masz na myśli przez „wkrótce”?"}, {"id": "a06", "type": "word", "pl": "zasygnalizować (problem)", "en": "to flag", "example": "I'd like to flag a risk with the timeline.", "examplePl": "Chciałbym zasygnalizować ryzyko związane z harmonogramem."}, {"id": "a07", "type": "word", "pl": "wrócić do tematu, dopytać", "en": "to follow up", "example": "I'll follow up with you after the meeting.", "examplePl": "Wrócę do Ciebie po spotkaniu."}, {"id": "a08", "type": "word", "pl": "porządek obrad", "en": "agenda", "example": "Let's go through the agenda.", "examplePl": "Przejdźmy przez porządek obrad."}, {"id": "a09", "type": "word", "pl": "zadanie ze spotkania", "en": "action item", "example": "Each action item has an owner.", "examplePl": "Każde zadanie ma właściciela."}, {"id": "a10", "type": "word", "pl": "wartość odstająca", "en": "outlier", "example": "We removed an outlier from the data.", "examplePl": "Usunęliśmy wartość odstającą z danych."}, {"id": "a11", "type": "word", "pl": "podział, rozbicie (np. kosztów)", "en": "breakdown", "example": "Can you give me a breakdown of the costs?", "examplePl": "Czy możesz podać mi rozbicie kosztów?"}, {"id": "a12", "type": "word", "pl": "trend", "en": "trend", "example": "Sales show an upward trend.", "examplePl": "Sprzedaż pokazuje trend wzrostowy."}, {"id": "a13", "type": "word", "pl": "prognozować", "en": "to forecast", "example": "We forecast a five percent rise next quarter.", "examplePl": "Prognozujemy pięcioprocentowy wzrost w przyszłym kwartale."}, {"id": "a14", "type": "word", "pl": "wąskie gardło", "en": "bottleneck", "example": "The approval process is a bottleneck.", "examplePl": "Proces akceptacji jest wąskim gardłem."}, {"id": "a15", "type": "word", "pl": "założenie", "en": "assumption", "example": "This plan is based on a few assumptions.", "examplePl": "Ten plan opiera się na kilku założeniach."}, {"id": "a16", "type": "word", "pl": "rezultat, produkt projektu", "en": "deliverable", "example": "The main deliverable is a final report.", "examplePl": "Głównym rezultatem jest raport końcowy."}, {"id": "g01", "type": "gap", "sentence": "I'm responsible ___ the analysis.", "answer": "for", "hint": "przyimek", "pl": "Jestem odpowiedzialny za analizę."}, {"id": "g02", "type": "gap", "sentence": "The report depends ___ the quality of the data.", "answer": "on", "hint": "przyimek", "pl": "Raport zależy od jakości danych."}, {"id": "g03", "type": "gap", "sentence": "We agreed ___ a new deadline.", "answer": "on", "hint": "przyimek", "pl": "Uzgodniliśmy nowy termin."}, {"id": "g04", "type": "gap", "sentence": "She is good ___ presenting results.", "answer": "at", "hint": "przyimek", "pl": "Ona dobrze radzi sobie z prezentowaniem wyników."}, {"id": "g05", "type": "gap", "sentence": "Sales increased ___ 12% last month.", "answer": "by", "hint": "przyimek", "pl": "Sprzedaż wzrosła o 12% w zeszłym miesiącu."}, {"id": "g06", "type": "gap", "sentence": "Please send me the file ___ Friday.", "answer": "by", "hint": "przyimek: najpóźniej do", "pl": "Proszę o przesłanie pliku najpóźniej do piątku."}, {"id": "r01", "type": "grammar", "title": "Past Simple", "sentence": "We ___ (finish) the analysis yesterday.", "answer": "finished", "rule": "Past Simple: czynność zakończona, z konkretnym czasem w przeszłości (yesterday, last week, in 2023).", "examples": ["I sent the report on Monday.", "She joined the team in 2022."], "pl": "Skończyliśmy analizę wczoraj."}, {"id": "r02", "type": "grammar", "title": "Present Perfect", "sentence": "I ___ (work) here since 2022.", "answer": "have worked", "rule": "Present Perfect (have/has + III forma): czynność trwająca do teraz (since, for) albo z efektem teraz.", "examples": ["We have worked together for two years.", "He has just finished the report."], "pl": "Pracuję tu od 2022 roku."}, {"id": "r03", "type": "grammar", "title": "First conditional", "sentence": "If the data ___ (be) ready, we will publish the report.", "answer": "is", "rule": "First conditional: if + Present Simple, will + czasownik. Dotyczy realnych sytuacji w przyszłości.", "examples": ["If it rains, we will stay inside.", "If you send it today, I will check it."], "pl": "Jeśli dane będą gotowe, opublikujemy raport."}, {"id": "r04", "type": "grammar", "title": "Passive voice", "sentence": "The report ___ (send) to the client yesterday.", "answer": "was sent", "rule": "Strona bierna: to be + III forma. Używamy, gdy ważniejszy jest wynik niż wykonawca.", "examples": ["The data is updated every day.", "The meeting was cancelled."], "pl": "Raport został wysłany do klienta wczoraj."}, {"id": "d01", "type": "dialog", "title": "Spotkanie", "lines": [{"who": "A", "en": "Before we start, does everyone have the agenda?", "pl": "Zanim zaczniemy, czy każdy ma porządek obrad?"}, {"who": "B", "en": "Yes, but I'd like to add one item.", "pl": "Tak, ale chciałbym dodać jeden punkt."}, {"who": "A", "en": "Sure. Let's add it at the end.", "pl": "Jasne. Dodajmy go na końcu."}], "question": "Gdzie zostanie dodany nowy punkt?", "answer": "At the end of the agenda. (Na końcu porządku obrad.)"}, {"id": "d02", "type": "dialog", "title": "Doprecyzowanie", "lines": [{"who": "A", "en": "Could you clarify the deadline for this report?", "pl": "Czy możesz doprecyzować termin tego raportu?"}, {"who": "B", "en": "We need it by Thursday, noon at the latest.", "pl": "Potrzebujemy go do czwartku, najpóźniej do południa."}, {"who": "A", "en": "Understood. I'll flag it if I see any delay.", "pl": "Rozumiem. Dam znać, jeśli zobaczę opóźnienie."}], "question": "Do kiedy ma być gotowy raport?", "answer": "By Thursday noon at the latest. (Najpóźniej do czwartku do południa.)"}]}};
+  const GOAL_SEC=1800,CAP=10,GOAL_CARDS=GOAL_SEC/CAP;
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)};
+  const today=()=>iso(new Date());
+  const mmss=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let S,sess=null,tick=null;
+  function ensure(){
+    if(!state.english||!Array.isArray(state.english.decks)) state.english={decks:[BUILTIN.deck],prog:{},days:{},set:{newLimit:15,auto:true}};
+    const e=state.english; e.prog=e.prog||{}; e.days=e.days||{}; e.set=e.set||{newLimit:15,auto:true}; S=e;
+  }
+  function save(){saveState();}
+  const toast=showToast;
+  
+  // --- elementy nauki: każda fiszka to 1 lub 2 pozycje (kierunki)
+  function items(){const out=[];S.decks.forEach(d=>d.cards.forEach(c=>{
+    if(c.type==='word'){out.push({id:c.id+'|pe',card:c,dir:'pe',deck:d.id});out.push({id:c.id+'|ep',card:c,dir:'ep',deck:d.id,after:c.id+'|pe'})}
+    else out.push({id:c.id+'|x',card:c,dir:'x',deck:d.id})}));return out}
+  const dayRec=d=>S.days[d]||(S.days[d]={sec:0,cards:0});
+  function nextInt(st,r){const b=st?st.i:0;
+    if(r===1)return 0;
+    if(r===2)return b===0?2:Math.max(2,Math.ceil(b*1.3));
+    if(r===3)return b===0?6:Math.ceil(b*2.3);
+    return b===0?15:Math.ceil(b*3.5)}
+  const lbl=n=>n===0?'dziś':(n===1?'1 dzień':n+' dni');
+  function newSeenToday(){const t=today();return Object.values(S.prog).filter(p=>p.first===t).length}
+  function buildQueue(extraNew){
+    const t=today(),all=items(),due=[],nw=[];
+    all.forEach(it=>{const p=S.prog[it.id];
+      if(p){if(p.due<=t)due.push(it)}
+      else{ if(it.after){const pa=S.prog[it.after];if(!pa||pa.first>=t)return} nw.push(it)}});
+    const left=Math.max(0,S.set.newLimit-newSeenToday())+(extraNew||0);
+    return {due,nw:nw.slice(0,left),newAvail:nw.length};
+  }
+  function counts(){const q=buildQueue(0);return{due:q.due.length,nw:q.nw.length}}
+  const streak=()=>{let n=0,d=addDays(today(),-1);const t=S.days[today()];if(t&&t.sec>=GOAL_SEC)n=1;while((S.days[d]||{sec:0}).sec>=GOAL_SEC){n++;d=addDays(d,-1)}return n};
+  const weekSec=()=>{let s=0;const d=new Date(),w=(d.getDay()+6)%7;for(let i=0;i<=w;i++)s+=(S.days[addDays(today(),-i)]||{sec:0}).sec;return s};
+  const hms=s=>{s=Math.floor(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+  
+  // --- ekran główny
+  function home(){
+    ensure();stopTick();sess=null;const r=dayRec(today()),c=counts();
+    const mastered=d=>d.cards.reduce((n,cd)=>n+items().filter(it=>it.card===cd||it.card.id===cd.id).filter(it=>(S.prog[it.id]||{i:0}).i>=21).length,0);
+    let h=`<div class="ivhead"><div class="ivtitle">Angielski</div><div class="iconsrow"><button class="iconbtn savebtn" id="en-sv" aria-label="Zapisz dane">💾</button><button class="iconbtn" id="en-bk" aria-label="Kopia zapasowa danych">⇅</button></div></div>
+    <div class="card"><div class="lbl">Dziś nauka</div><div class="big">${mmss(r.sec)} <small>/ ${mmss(GOAL_SEC)}</small></div><div class="bar"><i style="width:${Math.min(100,r.sec/GOAL_SEC*100)}%"></i></div>
+    <div class="lbl" style="margin-top:6px">${r.cards} / ${GOAL_CARDS} fiszek · seria: ${streak()} dni · ten tydzień ${hms(weekSec())}</div></div>
+    <div class="two"><div class="card"><div class="num">${c.due}</div><div class="lbl">do powtórki</div></div><div class="card"><div class="num">${c.nw}</div><div class="lbl">nowych dziś</div></div></div>
+    <button class="btn" id="en-go">${c.due+c.nw?'Ucz się':'Jeszcze więcej'}</button>
+    <div class="sec-t">Talie</div>`;
+    S.decks.forEach(d=>{const n=items().filter(it=>it.deck===d.id).length,m=items().filter(it=>it.deck===d.id&&(S.prog[it.id]||{i:0}).i>=21).length;
+      h+=`<div class="deck"><b>${esc(d.name)}</b><div>${d.cards.length} fiszek · ${n} pozycji do nauki · ${m} opanowanych</div></div>`});
+    h+=`<label class="add" id="en-imp">+ Wczytaj talię (plik JSON)</label>
+    <div class="sec-t">Ustawienia</div>
+    <div class="set"><span>Nowych fiszek dziennie</span><select id="en-nl">${[5,10,15,20,30].map(n=>`<option ${n===S.set.newLimit?'selected':''}>${n}</option>`).join('')}</select></div>
+    <div class="set"><span>Czytaj po odkryciu odpowiedzi</span><input type="checkbox" id="en-au" ${S.set.auto?'checked':''}></div>
+  `;
+    $('app').innerHTML=h;
+    $('sv').onclick=()=> document.getElementById('manualSaveBtn').click();
+    $('bk').onclick=()=> document.getElementById('backupBtn').click();
+    $('go').onclick=()=>startSession(c.due+c.nw?0:10);
+    $('imp').onclick=()=>$('file').click();
+    $('nl').onchange=e=>{S.set.newLimit=+e.target.value;save();home()};
+    $('au').onchange=e=>{S.set.auto=e.target.checked;save()};
+  }
+  $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{
+    try{const j=JSON.parse(rd.result);if(j.format!=='nawyki-deck'||!j.deck||!Array.isArray(j.deck.cards))throw 0;
+      const d=j.deck,ex=S.decks.findIndex(x=>x.id===d.id);if(ex>=0)S.decks[ex]=d;else S.decks.push(d);save();home();toast((ex>=0?'Zaktualizowano talię: ':'Wczytano talię: ')+d.name+' ('+d.cards.length+' fiszek)')}
+    catch(err){toast('To nie jest poprawny plik talii')}};rd.readAsText(f);e.target.value=''};
+  
+  // --- sesja
+  function startSession(extra){
+    const q=buildQueue(extra);
+    const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+    sess={queue:shuffle(q.due).concat(q.nw),cur:null,revealed:false,trShown:false,start:0,doneToday:0};
+    if(!sess.queue.length){toast('Brak fiszek do nauki');return home()}
+    nextCard();
+  }
+  function speak(t){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+  function stopTick(){if(tick){clearInterval(tick);tick=null}try{speechSynthesis.cancel()}catch(e){}}
+  function credit(){if(sess&&sess.cur&&sess.start){const el=Math.min(CAP,(Date.now()-sess.start)/1000);dayRec(today()).sec+=el;sess.start=0}}
+  function nextCard(){
+    if(!sess.queue.length){return summary()}
+    sess.cur=sess.queue.shift();sess.revealed=false;sess.trShown=false;sess.start=Date.now();drawCard();
+    if(!tick)tick=setInterval(paintTimer,250);
+    if(sess.cur.card.type==='word'&&sess.cur.dir==='ep'&&S.set.auto)speak(sess.cur.card.en);
+  }
+  function paintTimer(){const e=$('tm');if(!e||!sess)return;const r=dayRec(today()),extra=sess.start?Math.min(CAP,(Date.now()-sess.start)/1000):0;
+    e.innerHTML=`<b>${mmss(r.sec+extra)}</b> / ${mmss(GOAL_SEC)} · ${r.cards} / ${GOAL_CARDS}`;const b=$('tb');if(b)b.style.width=Math.min(100,(r.sec+extra)/GOAL_SEC*100)+'%'}
+  function spk(t){return `<button class="spk" data-say="${esc(t)}" aria-label="Posłuchaj">&#128266;</button>`}
+  function drawCard(){
+    const it=sess.cur,c=it.card,rv=sess.revealed;let kind='',front='',back='',tr='';
+    if(c.type==='word'){
+      const pe=it.dir==='pe';kind='Słówko · '+(pe?'PL → EN':'EN → PL');
+      front=pe?`<div class="q">${esc(c.pl)}</div>`:`<div class="q">${esc(c.en)} ${spk(c.en)}</div>`;
+      back=`<div class="hr"></div><div class="a">${pe?esc(c.en)+' '+spk(c.en):esc(c.pl)}</div><div class="sent">${esc(c.example)} ${spk(c.example)}</div>`;tr=c.examplePl;
+    }else if(c.type==='gap'){
+      kind='Uzupełnij lukę';front=`<div class="q" style="font-size:21px">${esc(c.sentence).replace('___','<span style="color:var(--accent)">_____</span>')}</div><div class="tr">${esc(c.hint||'')}</div>`;
+      back=`<div class="hr"></div><div class="a">${esc(c.answer)}</div><div class="sent">${esc(c.sentence.replace('___',c.answer))} ${spk(c.sentence.replace('___',c.answer))}</div>`;tr=c.pl;
+    }else if(c.type==='grammar'){
+      kind='Gramatyka · '+esc(c.title);front=`<div class="q" style="font-size:21px">${esc(c.sentence)}</div><div class="tr">wpisz w myślach poprawną formę</div>`;
+      back=`<div class="hr"></div><div class="a">${esc(c.answer)}</div><div class="rule">${esc(c.rule)}<br>${c.examples.map(e=>'• '+esc(e)).join('<br>')}</div>`;tr=c.pl;
+    }else{
+      kind='Dialog · '+esc(c.title);front=`<div class="dlg">${c.lines.map(l=>`<p><b>${esc(l.who)}</b>${esc(l.en)}</p>`).join('')}</div><div class="hr"></div><div class="sent">${esc(c.question)}</div>`;
+      back=`<div class="hr"></div><div class="a" style="font-size:17px">${esc(c.answer)}</div>`;tr=c.lines.map(l=>l.who+': '+l.pl).join('\n');
+    }
+    let h=`<div class="top"><button class="link" id="en-end">‹ Koniec</button><span class="timer" id="en-tm"></span></div><div class="bar" style="margin:0 0 4px"><i id="en-tb"></i></div>
+    <div class="kind">${kind}</div><div class="flash">${front}${rv?back:''}${rv&&sess.trShown?`<div class="tr" style="white-space:pre-line">${esc(tr)}</div>`:''}</div>`;
+    if(!rv)h+=`<button class="show" id="en-rev">Pokaż odpowiedź</button>`;
+    else{const st=S.prog[it.id];
+      if(!sess.trShown)h+=`<div style="text-align:center"><button class="mini" id="en-trb">Pokaż tłumaczenie</button></div>`;
+      h+=`<div class="rates"><button class="r1" data-r="1">Nie wiem<small>${lbl(nextInt(st,1))}</small></button><button class="r2" data-r="2">Z trudem<small>${lbl(nextInt(st,2))}</small></button><button class="r3" data-r="3">Dobrze<small>${lbl(nextInt(st,3))}</small></button><button class="r4" data-r="4">Łatwo<small>${lbl(nextInt(st,4))}</small></button></div>`}
+    $('app').innerHTML=h;paintTimer();
+    $('end').onclick=()=>{credit();save();home()};
+    if($('rev'))$('rev').onclick=()=>{sess.revealed=true;drawCard();if(S.set.auto){const c2=sess.cur.card;const t=c2.type==='word'&&sess.cur.dir==='pe'?c2.en:(c2.type==='gap'?c2.sentence.replace('___',c2.answer):null);if(t)speak(t)}};
+    if($('trb'))$('trb').onclick=()=>{sess.trShown=true;drawCard()};
+    document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+  }
+  function rate(r){
+    credit();const it=sess.cur,t=today(),st=S.prog[it.id],ni=nextInt(st,r);
+    S.prog[it.id]={i:ni,due:addDays(t,ni),first:st?st.first:t,lapses:(st?st.lapses:0)+(r===1?1:0)};
+    dayRec(t).cards++;sess.doneToday++;
+    if(r===1){const pos=Math.min(3,sess.queue.length);sess.queue.splice(pos,0,it)}
+    save();nextCard();
+  }
+  function summary(){
+    stopTick();const r=dayRec(today());save();
+    $('app').innerHTML=`<div class="sum"><div class="lbl">${r.sec>=GOAL_SEC?'Cel na dziś osiągnięty':'Koniec fiszek na teraz'}</div><div class="big">${mmss(r.sec)}</div><div class="lbl" style="margin:6px 0 18px">${r.cards} / ${GOAL_CARDS} fiszek · w tej sesji: ${sess.doneToday}</div></div>
+    <button class="btn" id="en-more">Jeszcze więcej</button><button class="btn sec" id="en-cl">Zamknij</button>`;
+    $('more').onclick=()=>{const q=buildQueue(10);if(!q.nw.length&&!q.due.length){toast('Nie ma już nowych fiszek w taliach');return}startSession(10)};
+    $('cl').onclick=home;
+  }
+  document.addEventListener('visibilitychange',()=>{if(!sess||!sess.cur)return;if(document.hidden){credit();save()}else if($('tm')){sess.start=Date.now()}});
+  function open(){ensure();home()}
+  function leave(){try{credit();}catch(e){} stopTick();sess=null;}
+  return {render:open,leave};
+  })();
 
   // Service worker: działanie offline i aktualizacje w miejscu (tylko pod stałym adresem http/https)
   if('serviceWorker' in navigator && location.protocol.startsWith('http')){
