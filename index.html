@@ -806,7 +806,8 @@
       } else if(habit.statusType==='D'){
         O=doneCount; P=7; pct = P>0 ? Math.min(O/P,1) : 0;
       } else {
-        O=Math.min(doneCount,1); P=1; pct = Math.min(O/P,1); // T + B + minimum
+        P = habit.targetMinutes || 1;   // T + B + minimum: ile razy w tygodniu (domyślnie 1, jak dotychczas)
+        O = Math.min(doneCount, P); pct = Math.min(O/P,1);
       }
     } else {
       const sum = values.reduce((a,b)=>a+(Number(b)||0),0);
@@ -1054,7 +1055,7 @@
 
     const targetField = document.getElementById('targetField');
     const targetLabel = document.getElementById('targetLabel');
-    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && curDirection==='max');
+    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && (curDirection==='max' || curStatus==='T'));
     if(needsTarget){
       targetField.classList.remove('hidden');
       if(curMeasure === 'C'){
@@ -1064,7 +1065,7 @@
           targetLabel.textContent = curStatus==='D' ? 'Cel dziennie (minuty)' : 'Cel tygodniowo (minuty, suma)';
         }
       } else {
-        targetLabel.textContent = 'Limit - ile razy maksymalnie w tygodniu';
+        targetLabel.textContent = curDirection === 'max' ? 'Limit - ile razy maksymalnie w tygodniu' : 'Minimum - ile razy co najmniej w tygodniu';
       }
     } else {
       targetField.classList.add('hidden');
@@ -1094,7 +1095,7 @@
     curMeasure = habit ? habit.measureType : 'B';
     curDirection = habit ? (habit.direction || 'min') : 'min';
     curWeight = habit ? getWeightForWeek(habit, toKey(viewingMonday)) : 3;
-    document.getElementById('fTarget').value = habit && habit.targetMinutes ? habit.targetMinutes : '';
+    document.getElementById('fTarget').value = habit && habit.targetMinutes ? habit.targetMinutes : ((habit && habit.statusType==='T' && habit.measureType==='B' && (habit.direction||'min')==='min') ? 1 : '');
     document.getElementById('deleteBtn').classList.toggle('hidden', !habit);
     updateSegUI();
     openSheetEl = sheet;
@@ -1121,7 +1122,7 @@
     const orderInputRaw = parseInt(document.getElementById('fOrder').value, 10);
     const desiredOrder = isNaN(orderInputRaw) ? Infinity : orderInputRaw;
     const finalDirection = curDirection;
-    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && finalDirection==='max');
+    const needsTarget = (curMeasure === 'C') || (curMeasure==='B' && (finalDirection==='max' || curStatus==='T'));
     let targetMinutes = null;
     if(needsTarget){
       targetMinutes = parseInt(document.getElementById('fTarget').value, 10);
