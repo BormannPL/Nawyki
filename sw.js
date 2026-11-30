@@ -1,7 +1,7 @@
 // Nawyki - service worker
-// Strona: najpierw sieć (żeby aktualizacje pojawiały się same), a bez internetu - z pamięci podręcznej.
+// Strona: najpierw sieć (z pominięciem pamięci HTTP przeglądarki, żeby aktualizacje pojawiały się od razu), a bez internetu - z pamięci podręcznej.
 // Czcionki i pliki statyczne: z pamięci podręcznej, odświeżane w tle.
-const CACHE = 'nawyki-v1';
+const CACHE = 'nawyki-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
 
   if (isPage) {
     e.respondWith(
-      fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return res; })
+      fetch(req, { cache: 'no-cache' }).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return res; })
         .catch(() => caches.match('index.html').then(r => r || caches.match('./')))
     );
     return;
