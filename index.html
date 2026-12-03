@@ -1778,7 +1778,7 @@
 
   function renderInterval(){
     const d = iv();
-    $('ivIncline').value = String(d.incline).replace('.', ',');
+    $('ivIncline').value = String(d.incline);
     const hint = getWeight().note;
     $('ivWeightHint').textContent = hint;
     renderIvSteps();
@@ -2020,7 +2020,11 @@
     showToast('Dodano etap ' + pos + ' – ustaw prędkość i czas');
   });
 
-  $('ivIncline').addEventListener('input', updateIvSummary);
+  $('ivIncline').addEventListener('input', ()=>{
+    const v = num($('ivIncline').value);
+    if(!isNaN(v) && v >= 0 && v <= 30){ iv().incline = v; saveState(); }
+    updateIvSummary();
+  });
   $('ivStart').addEventListener('click', startRun);
   document.querySelectorAll('.ivsegbtn').forEach(b=> b.addEventListener('click', ()=> showIvSub(b.dataset.sub)));
   $('rPause').addEventListener('click', togglePause);
@@ -2407,7 +2411,7 @@
   let S,sess=null,tick=null;
   function ensure(){
     if(!state.english||!Array.isArray(state.english.decks)) state.english={decks:[BUILTIN.deck],prog:{},days:{},set:{newLimit:15,auto:true}};
-    const e=state.english; e.prog=e.prog||{}; e.days=e.days||{}; e.set=e.set||{newLimit:15,auto:true}; S=e;
+    const e=state.english; e.prog=e.prog||{}; e.days=e.days||{}; e.hidden=e.hidden||{}; e.set=e.set||{newLimit:15,auto:true}; S=e;
   EXTRA_DECKS.forEach(d=>{if(!e.decks.some(x=>x.id===d.id))e.decks.push(d)});
   }
   function save(){saveState();}
@@ -2415,6 +2419,7 @@
   
   // --- elementy nauki: każda fiszka to 1 lub 2 pozycje (kierunki)
   function items(){const out=[];S.decks.forEach(d=>d.cards.forEach(c=>{
+    if(S.hidden&&S.hidden[c.id])return;
     if(c.type==='word'){out.push({id:c.id+'|pe',card:c,dir:'pe',deck:d.id});out.push({id:c.id+'|ep',card:c,dir:'ep',deck:d.id,after:c.id+'|pe'})}
     else out.push({id:c.id+'|x',card:c,dir:'x',deck:d.id})}));return out}
   const dayRec=d=>S.days[d]||(S.days[d]={sec:0,cards:0});
@@ -2497,23 +2502,26 @@
     ensure();stopTick();lsFilter=filter||'all';
     const t=today(),all=items(),byCard={};all.forEach(it=>{(byCard[it.card.id]||(byCard[it.card.id]=[])).push(it)});
     const decks=deckId?S.decks.filter(d=>d.id===deckId):S.decks;
-    const rows=[];decks.forEach(d=>d.cards.forEach(c=>rows.push({c,d,s:cardStatus(c,byCard,t)})));
-    const cnt={all:rows.length,today:rows.filter(r=>r.s.today).length,mast:rows.filter(r=>r.s.st==='mast').length,learn:rows.filter(r=>r.s.st==='learn').length,new:rows.filter(r=>r.s.st==='new').length};
-    let vis=rows.filter(r=>lsFilter==='all'||(lsFilter==='today'&&r.s.today)||r.s.st===lsFilter);
+    const rows=[],gone=[];decks.forEach(d=>d.cards.forEach(c=>{if(S.hidden[c.id])gone.push({c,d,s:{st:'del',today:false,minI:0}});else rows.push({c,d,s:cardStatus(c,byCard,t)})}));
+    const cnt={all:rows.length,today:rows.filter(r=>r.s.today).length,mast:rows.filter(r=>r.s.st==='mast').length,learn:rows.filter(r=>r.s.st==='learn').length,new:rows.filter(r=>r.s.st==='new').length,del:gone.length};
+    let vis=lsFilter==='del'?gone:rows.filter(r=>lsFilter==='all'||(lsFilter==='today'&&r.s.today)||r.s.st===lsFilter);
     const title=deckId?esc(decks[0].name):'Wszystkie talie';
-    const F=[['today','Dziś'],['mast','Opanowane'],['learn','W nauce'],['new','Nowe'],['all','Wszystkie']];
+    const F=[['today','Dziś'],['mast','Opanowane'],['learn','W nauce'],['new','Nowe'],['all','Wszystkie'],['del','Usunięte']];
     let h=`<button class="backb" id="en-ls-back">‹ Angielski</button><div class="ivhead"><div class="ivtitle" style="font-size:20px">${title}</div></div>
     <div class="tgl wrap">${F.map(f=>`<button data-f="${f[0]}" class="${lsFilter===f[0]?'on':''}">${f[1]} (${cnt[f[0]]})</button>`).join('')}</div>`;
     if(!vis.length)h+='<div class="lbl" style="margin:14px 2px">Brak fiszek w tej kategorii.</div>';
     const LIM=400;
     vis.slice(0,LIM).forEach(r=>{const l=cardLabel(r.c),s=r.s;
-      const pill=s.st==='mast'?'<span class="pill m">opanowana</span>':s.st==='learn'?`<span class="pill ${s.today?'t':''}">${s.today?'dziś · ':''}interwał ${s.minI} d</span>`:'<span class="pill">nowa</span>';
-      h+=`<div class="crow"><span>${esc(l[0])}<small>${esc(l[1])}${deckId?'':' · '+esc(r.d.name)}</small></span>${pill}</div>`});
+      const pill=s.st==='del'?`<button class="pill" data-undo="${esc(r.c.id)}" style="border:1px solid var(--en-accent);color:var(--en-accent);cursor:pointer">Przywróć</button>`:s.st==='mast'?'<span class="pill m">opanowana</span>':s.st==='learn'?`<span class="pill ${s.today?'t':''}">${s.today?'dziś · ':''}interwał ${s.minI} d</span>`:'<span class="pill">nowa</span>';
+      h+=`<div class="crow"><span>${esc(l[0])}<small>${esc(l[1])}${deckId?'':' · '+esc(r.d.name)}</small></span><span style="display:flex;gap:6px;align-items:center">${pill}${s.st==='del'?'':`<button class="pill" data-rm="${esc(r.c.id)}" aria-label="Usuń fiszkę" style="cursor:pointer">🗑</button>`}</span></div>`});
     if(vis.length>LIM)h+=`<div class="lbl" style="margin:10px 2px">Pokazano ${LIM} z ${vis.length}. Wybierz konkretną talię, by zobaczyć resztę.</div>`;
     h+='<div class="lbl" style="margin:12px 2px">Fiszka „opanowana” = wszystkie jej kierunki mają interwał co najmniej 21 dni. „Dziś” obejmuje fiszki przerobione dziś; odpowiedzi sprzed tej aktualizacji są rozpoznawane tylko dla nowych fiszek.</div>';
     $('app').innerHTML=h;window.scrollTo(0,0);
     $('ls-back').onclick=home;
     document.querySelectorAll('#viewEnglish .tgl button').forEach(b=>b.onclick=()=>cardList(deckId,b.dataset.f));
+    const sy=window.scrollY;
+    document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{S.hidden[b.dataset.rm]=1;save();cardList(deckId,lsFilter);window.scrollTo(0,sy)});
+    document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{delete S.hidden[b.dataset.undo];save();cardList(deckId,lsFilter);window.scrollTo(0,sy)});
   }
 
   // --- statystyki: historia nauki dzień po dniu i miesiącami
@@ -2634,7 +2642,7 @@
       kind='Dialog · '+esc(c.title);front=`<div class="dlg">${c.lines.map(l=>`<p><b>${esc(l.who)}</b>${esc(l.en)}</p>`).join('')}</div><div class="hr"></div><div class="sent">${esc(c.question)}</div>`;
       back=`<div class="hr"></div><div class="a" style="font-size:17px">${esc(c.answer)}</div>`;tr=c.lines.map(l=>l.who+': '+l.pl).join('\n');
     }
-    let h=`<div class="top"><button class="link" id="en-end">‹ Koniec</button><span class="timer" id="en-tm"></span></div><div class="bar" style="margin:0 0 4px"><i id="en-tb"></i></div>
+    let h=`<div class="top"><button class="link" id="en-end">‹ Koniec</button><button class="link" id="en-del" style="margin-left:auto;margin-right:10px">🗑 Usuń</button><span class="timer" id="en-tm"></span></div><div class="bar" style="margin:0 0 4px"><i id="en-tb"></i></div>
     <div class="kind">${kind}</div><div class="flash">${front}${rv?back:''}${rv&&sess.trShown?`<div class="tr" style="white-space:pre-line">${esc(tr)}</div>`:''}</div>`;
     if(!rv)h+=`<button class="show" id="en-rev">Pokaż odpowiedź</button>`;
     else{const st=S.prog[it.id];
@@ -2642,6 +2650,7 @@
       h+=`<div class="rates"><button class="r1" data-r="1">Nie wiem<small>${lbl(nextInt(st,1))}</small></button><button class="r2" data-r="2">Z trudem<small>${lbl(nextInt(st,2))}</small></button><button class="r3" data-r="3">Dobrze<small>${lbl(nextInt(st,3))}</small></button><button class="r4" data-r="4">Łatwo<small>${lbl(nextInt(st,4))}</small></button></div>`}
     $('app').innerHTML=h;paintTimer();
     $('end').onclick=()=>{credit();save();home()};
+    $('del').onclick=()=>{credit();const c=sess.cur.card;S.hidden[c.id]=1;sess.queue=sess.queue.filter(x=>x.card.id!==c.id);save();toast('Usunięto: '+(c.en||c.title||'fiszkę')+' (przywrócisz w liście fiszek → Usunięte)');nextCard()};
     if($('rev'))$('rev').onclick=()=>{sess.revealed=true;drawCard();if(S.set.auto){const c2=sess.cur.card;const t=c2.type==='word'&&sess.cur.dir==='pe'?c2.en:(c2.type==='gap'?c2.sentence.replace('___',c2.answer):null);if(t)speak(t)}};
     if($('trb'))$('trb').onclick=()=>{sess.trShown=true;drawCard()};
     document.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
