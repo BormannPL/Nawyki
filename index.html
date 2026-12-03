@@ -285,6 +285,31 @@
   #viewEnglish .num{font-size:20px;font-weight:600;color:var(--en-accent)}
   #viewEnglish .btn{display:block;width:100%;background:var(--en-accent);color:#1A1508;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px}
   #viewEnglish .btn.sec{background:var(--en-surface);color:var(--en-accent);font-weight:600}
+  #viewEnglish .tgl{display:flex;gap:6px;margin:4px 0 10px}
+  #viewEnglish .tgl button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--en-bg);background:var(--en-surface);color:var(--en-muted);font:500 13px inherit;cursor:pointer}
+  #viewEnglish .tgl button.on{color:var(--en-accent);border-color:var(--en-accent)}
+  #viewEnglish .chart{display:flex;align-items:flex-end;gap:2px;height:96px;position:relative;margin-top:6px}
+  #viewEnglish .chart i{flex:1;background:var(--en-accent);border-radius:2px 2px 0 0;min-height:1px;opacity:.85}
+  #viewEnglish .chart i.z{background:var(--en-muted);opacity:.25}
+  #viewEnglish .chart i.ok{opacity:1}
+  #viewEnglish .goalln{position:absolute;left:0;right:0;border-top:1px dashed var(--en-muted);opacity:.6}
+  #viewEnglish .axis{display:flex;justify-content:space-between;font-size:10px;color:var(--en-muted);margin-top:3px}
+  #viewEnglish .row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 2px;border-bottom:.5px solid var(--en-bg);font-size:13px}
+  #viewEnglish .row small{color:var(--en-muted);font-size:11px}
+  #viewEnglish .row b{font-family:var(--en-mono);font-weight:600;color:var(--en-accent)}
+  #viewEnglish .row.z b{color:var(--en-muted);font-weight:400}
+  #viewEnglish .backb{background:none;border:none;color:var(--en-accent);font-size:14px;cursor:pointer;padding:6px 0}
+  #viewEnglish .deck{cursor:pointer}
+  #viewEnglish .pill{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:9px;background:var(--en-bg);color:var(--en-muted);white-space:nowrap}
+  #viewEnglish .pill.m{background:var(--en-accent);color:#1a1a1a}
+  #viewEnglish .pill.t{color:var(--en-accent);border:1px solid var(--en-accent)}
+  #viewEnglish .crow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 2px;border-bottom:.5px solid var(--en-bg);font-size:13px}
+  #viewEnglish .crow span:first-child{min-width:0}
+  #viewEnglish .crow small{display:block;color:var(--en-muted);font-size:11px}
+  #viewEnglish .tgl.wrap{flex-wrap:wrap}
+  #viewEnglish .tgl.wrap button{flex:1 1 30%;padding:7px 4px;font-size:12px}
+  #viewEnglish .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  #viewEnglish .quick .btn{margin:0}
   #viewEnglish .sec-t{font-size:10.5px;letter-spacing:.06em;color:var(--en-muted);margin:14px 2px 6px;text-transform:uppercase}
   #viewEnglish .deck{background:var(--en-surface);border-radius:8px;padding:10px 12px;margin-bottom:6px}
   #viewEnglish .deck b{font-size:14px;font-weight:500}
@@ -2422,10 +2447,12 @@
     <div class="lbl" style="margin-top:6px">${r.cards} / ${GOAL_CARDS} fiszek · seria: ${streak()} dni · ten tydzień ${hms(weekSec())}</div></div>
     <div class="two"><div class="card"><div class="num">${c.due}</div><div class="lbl">do powtórki</div></div><div class="card"><div class="num">${c.nw}</div><div class="lbl">nowych dziś</div></div></div>
     <button class="btn" id="en-go">${c.due+c.nw?'Ucz się':'Jeszcze więcej'}</button>
+    <div class="quick"><button class="btn sec" id="en-qt">✅ Dziś przerobione</button><button class="btn sec" id="en-qm">🏆 Opanowane</button></div>
+    <button class="btn sec" id="en-st">📊 Statystyki nauki</button>
     <button class="btn sec" id="en-cl">📋 Podsumowanie dla Claude</button>
     <div class="sec-t">Talie</div>`;
     S.decks.forEach(d=>{const n=items().filter(it=>it.deck===d.id).length,m=items().filter(it=>it.deck===d.id&&(S.prog[it.id]||{i:0}).i>=21).length;
-      h+=`<div class="deck"><b>${esc(d.name)}</b><div>${d.cards.length} fiszek · ${n} pozycji do nauki · ${m} opanowanych</div></div>`});
+      h+=`<div class="deck" data-d="${esc(d.id)}"><b>${esc(d.name)}</b><div>${d.cards.length} fiszek · ${n} pozycji do nauki · ${m} opanowanych ›</div></div>`});
     h+=`<label class="add" id="en-imp">+ Wczytaj talię (plik JSON)</label>
     <div class="sec-t">Ustawienia</div>
     <div class="set"><span>Nowych fiszek dziennie</span><select id="en-nl">${[5,10,15,20,30].map(n=>`<option ${n===S.set.newLimit?'selected':''}>${n}</option>`).join('')}</select></div>
@@ -2435,6 +2462,9 @@
     $('sv').onclick=()=> document.getElementById('manualSaveBtn').click();
     $('bk').onclick=()=> document.getElementById('backupBtn').click();
     $('go').onclick=()=>startSession(c.due+c.nw?0:10);
+    $('st').onclick=stats;
+    $('qt').onclick=()=>cardList(null,'today');$('qm').onclick=()=>cardList(null,'mast');
+    document.querySelectorAll('#viewEnglish .deck[data-d]').forEach(e=>e.onclick=()=>cardList(e.dataset.d,'all'));
     $('cl').onclick=copyForClaude;
     $('imp').onclick=()=>$('file').click();
     $('nl').onchange=e=>{S.set.newLimit=+e.target.value;save();home()};
@@ -2445,6 +2475,90 @@
       const d=j.deck,ex=S.decks.findIndex(x=>x.id===d.id);if(ex>=0)S.decks[ex]=d;else S.decks.push(d);save();home();toast((ex>=0?'Zaktualizowano talię: ':'Wczytano talię: ')+d.name+' ('+d.cards.length+' fiszek)')}
     catch(err){toast('To nie jest poprawny plik talii')}};rd.readAsText(f);e.target.value=''};
   
+
+  // --- lista fiszek: opanowane / przerobione dziś / w nauce / nowe
+  let lsFilter='all';
+  function cardStatus(c,byCard,t){
+    const its=byCard[c.id]||[],pr=its.map(x=>S.prog[x.id]);
+    const seen=pr.filter(Boolean);
+    const today_=seen.some(p=>p.last===t||p.first===t);
+    let st='new';
+    if(seen.length){st=(seen.length===its.length&&seen.every(p=>p.i>=21))?'mast':'learn'}
+    const minI=seen.length?Math.min(...seen.map(p=>p.i)):0;
+    const due=seen.length?Math.min(...seen.map(p=>p.due)):'';
+    return{st,today:today_,minI,due,partial:seen.length<its.length&&seen.length>0};
+  }
+  function cardLabel(c){
+    if(c.type==='word')return[c.en,c.pl];
+    if(c.type==='gap')return[c.sentence.replace('___',c.answer),c.pl||''];
+    if(c.type==='grammar')return[c.title+': '+c.sentence.replace('___',c.answer),c.pl||''];
+    return[c.title+' (dialog)',c.question||'']}
+  function cardList(deckId,filter){
+    ensure();stopTick();lsFilter=filter||'all';
+    const t=today(),all=items(),byCard={};all.forEach(it=>{(byCard[it.card.id]||(byCard[it.card.id]=[])).push(it)});
+    const decks=deckId?S.decks.filter(d=>d.id===deckId):S.decks;
+    const rows=[];decks.forEach(d=>d.cards.forEach(c=>rows.push({c,d,s:cardStatus(c,byCard,t)})));
+    const cnt={all:rows.length,today:rows.filter(r=>r.s.today).length,mast:rows.filter(r=>r.s.st==='mast').length,learn:rows.filter(r=>r.s.st==='learn').length,new:rows.filter(r=>r.s.st==='new').length};
+    let vis=rows.filter(r=>lsFilter==='all'||(lsFilter==='today'&&r.s.today)||r.s.st===lsFilter);
+    const title=deckId?esc(decks[0].name):'Wszystkie talie';
+    const F=[['today','Dziś'],['mast','Opanowane'],['learn','W nauce'],['new','Nowe'],['all','Wszystkie']];
+    let h=`<button class="backb" id="en-ls-back">‹ Angielski</button><div class="ivhead"><div class="ivtitle" style="font-size:20px">${title}</div></div>
+    <div class="tgl wrap">${F.map(f=>`<button data-f="${f[0]}" class="${lsFilter===f[0]?'on':''}">${f[1]} (${cnt[f[0]]})</button>`).join('')}</div>`;
+    if(!vis.length)h+='<div class="lbl" style="margin:14px 2px">Brak fiszek w tej kategorii.</div>';
+    const LIM=400;
+    vis.slice(0,LIM).forEach(r=>{const l=cardLabel(r.c),s=r.s;
+      const pill=s.st==='mast'?'<span class="pill m">opanowana</span>':s.st==='learn'?`<span class="pill ${s.today?'t':''}">${s.today?'dziś · ':''}interwał ${s.minI} d</span>`:'<span class="pill">nowa</span>';
+      h+=`<div class="crow"><span>${esc(l[0])}<small>${esc(l[1])}${deckId?'':' · '+esc(r.d.name)}</small></span>${pill}</div>`});
+    if(vis.length>LIM)h+=`<div class="lbl" style="margin:10px 2px">Pokazano ${LIM} z ${vis.length}. Wybierz konkretną talię, by zobaczyć resztę.</div>`;
+    h+='<div class="lbl" style="margin:12px 2px">Fiszka „opanowana” = wszystkie jej kierunki mają interwał co najmniej 21 dni. „Dziś” obejmuje fiszki przerobione dziś; odpowiedzi sprzed tej aktualizacji są rozpoznawane tylko dla nowych fiszek.</div>';
+    $('app').innerHTML=h;window.scrollTo(0,0);
+    $('ls-back').onclick=home;
+    document.querySelectorAll('#viewEnglish .tgl button').forEach(b=>b.onclick=()=>cardList(deckId,b.dataset.f));
+  }
+
+  // --- statystyki: historia nauki dzień po dniu i miesiącami
+  let statMode='d';
+  const DN=['nd','pn','wt','śr','czw','pt','sob'],MN=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+  const fmtMin=sec=>{const m=Math.round(sec/60);return m>=60?Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min':m+' min'};
+  function stats(){
+    ensure();stopTick();
+    const t=today(),D=S.days;
+    const sumRange=n=>{let sec=0,cards=0,act=0;for(let k=0;k<n;k++){const r=D[addDays(t,-k)];if(r){sec+=r.sec||0;cards+=r.cards||0;if((r.sec||0)>0)act++}}return{sec,cards,act}};
+    const w=sumRange(7),m30=sumRange(30);
+    const keys=Object.keys(D).filter(k=>(D[k].sec||0)>0).sort();
+    const tot=keys.reduce((a,k)=>({sec:a.sec+D[k].sec,cards:a.cards+(D[k].cards||0)}),{sec:0,cards:0});
+    const goalDays=keys.filter(k=>D[k].sec>=GOAL_SEC).length;
+    let best=null;keys.forEach(k=>{if(!best||D[k].sec>D[best].sec)best=k});
+    const fd=k=>{const d=new Date(k+'T12:00:00');return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]};
+    let h=`<button class="backb" id="en-st-back">‹ Angielski</button><div class="ivhead"><div class="ivtitle">Statystyki nauki</div></div>
+    <div class="two"><div class="card"><div class="num">${fmtMin(w.sec)}</div><div class="lbl">ostatnie 7 dni · śr. ${Math.round(w.sec/60/7)} min/dzień · ${w.act} z 7 dni</div></div>
+    <div class="card"><div class="num">${fmtMin(m30.sec)}</div><div class="lbl">ostatnie 30 dni · śr. ${Math.round(m30.sec/60/30)} min/dzień · ${m30.act} z 30 dni</div></div></div>
+    <div class="two"><div class="card"><div class="num">${fmtMin(tot.sec)}</div><div class="lbl">łącznie · ${keys.length} dni z nauką</div></div>
+    <div class="card"><div class="num">${tot.cards}</div><div class="lbl">fiszek łącznie · cel ${Math.round(GOAL_SEC/60)} min osiągnięty ${goalDays}×</div></div></div>`;
+    if(best)h+=`<div class="lbl" style="margin:0 2px 8px">Rekord: ${fd(best)} (${fmtMin(D[best].sec)}) · seria: ${streak()} dni</div>`;
+    h+=`<div class="tgl"><button data-m="d" class="${statMode==='d'?'on':''}">Dni</button><button data-m="m" class="${statMode==='m'?'on':''}">Miesiące</button></div>`;
+    if(statMode==='d'){
+      const N=30,arr=[];for(let k=N-1;k>=0;k--){const d=addDays(t,-k),r=D[d];arr.push({d,sec:r?r.sec||0:0,cards:r?r.cards||0:0})}
+      const mx=Math.max(GOAL_SEC,...arr.map(x=>x.sec));
+      h+=`<div class="card"><div class="lbl">Minuty dziennie · ostatnie 30 dni · linia = cel ${Math.round(GOAL_SEC/60)} min</div><div class="chart"><div class="goalln" style="bottom:${GOAL_SEC/mx*100}%"></div>${arr.map(x=>`<i class="${x.sec?'':'z'} ${x.sec>=GOAL_SEC?'ok':''}" style="height:${x.sec?Math.max(2,x.sec/mx*100):2}%"></i>`).join('')}</div><div class="axis"><span>${fd(arr[0].d)}</span><span>dziś</span></div></div>`;
+      h+='<div class="sec-t">Dzień po dniu</div>';
+      arr.slice().reverse().forEach(x=>{h+=`<div class="row ${x.sec?'':'z'}"><span>${fd(x.d)}${x.d===t?' <small>(dziś)</small>':''}</span><span><small>${x.cards} fiszek</small> &nbsp; <b>${x.sec?fmtMin(x.sec):'—'}</b></span></div>`});
+    }else{
+      const ms={};Object.keys(D).forEach(k=>{const r=D[k];if(!(r.sec>0))return;const mk=k.slice(0,7);const o=ms[mk]||(ms[mk]={sec:0,cards:0,act:0});o.sec+=r.sec;o.cards+=r.cards||0;o.act++});
+      const cur=t.slice(0,7),list=[];let y=+cur.slice(0,4),mo=+cur.slice(5,7);
+      for(let k=0;k<12;k++){const mk=y+'-'+String(mo).padStart(2,'0');list.push({mk,y,mo,o:ms[mk]||{sec:0,cards:0,act:0}});mo--;if(mo<1){mo=12;y--}}
+      list.reverse();const mx=Math.max(1,...list.map(x=>x.o.sec));
+      h+=`<div class="card"><div class="lbl">Czas nauki w miesiącu · ostatnie 12 miesięcy</div><div class="chart">${list.map(x=>`<i class="${x.o.sec?'':'z'}" style="height:${x.o.sec?Math.max(2,x.o.sec/mx*100):2}%"></i>`).join('')}</div><div class="axis"><span>${MN[list[0].mo-1]} ${list[0].y}</span><span>${MN[list[11].mo-1]} ${list[11].y}</span></div></div>`;
+      h+='<div class="sec-t">Miesiąc po miesiącu</div>';
+      list.slice().reverse().forEach(x=>{const dim=new Date(x.y,x.mo,0).getDate(),isCur=x.mk===cur,days=isCur?+t.slice(8):dim;
+        h+=`<div class="row ${x.o.sec?'':'z'}"><span>${MN[x.mo-1]} ${x.y}<br><small>${x.o.act} z ${days} dni · ${x.o.cards} fiszek${x.o.act?' · śr. '+Math.round(x.o.sec/60/x.o.act)+' min w dni nauki':''}</small></span><b>${x.o.sec?fmtMin(x.o.sec):'—'}</b></div>`});
+    }
+    h+='<div class="lbl" style="margin:12px 2px">Czas liczy się tylko podczas fiszek (max. 10 s na fiszkę). Dane są zapisywane od dnia, w którym aplikacja zaczęła je zbierać.</div>';
+    $('app').innerHTML=h;
+    $('st-back').onclick=home;
+    document.querySelectorAll('#viewEnglish .tgl button').forEach(b=>b.onclick=()=>{statMode=b.dataset.m;stats()});
+    window.scrollTo(0,0);
+  }
 
   // --- podsumowanie dla Claude (do wklejenia na początku rozmowy)
   function claudeText(){
@@ -2535,7 +2649,7 @@
   }
   function rate(r){
     credit();const it=sess.cur,t=today(),st=S.prog[it.id],ni=nextInt(st,r);
-    S.prog[it.id]={i:ni,due:addDays(t,ni),first:st?st.first:t,lapses:(st?st.lapses:0)+(r===1?1:0)};
+    S.prog[it.id]={i:ni,due:addDays(t,ni),first:st?st.first:t,last:t,lapses:(st?st.lapses:0)+(r===1?1:0)};
     dayRec(t).cards++;sess.doneToday++;
     if(r===1){const pos=Math.min(3,sess.queue.length);sess.queue.splice(pos,0,it)}
     save();nextCard();
